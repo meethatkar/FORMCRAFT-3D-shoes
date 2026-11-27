@@ -344,7 +344,7 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
             activeRegion={activeRegion}
             onSelectRegion={onSelectRegion}
             autoRotate={autoRotate}
-            scale={1.2}
+            scale={1.176}
           />
 
           {/* Optimized Contact Shadow */}
