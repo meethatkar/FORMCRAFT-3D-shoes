@@ -218,12 +218,12 @@ export function OrderModal({ isOpen, onClose, customization }) {
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#71717A] font-mono">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-                <span>5–7 business days handcrafted • Complimentary global shipping</span>
+                <span>Demo preview • No real booking or payment is processed</span>
               </div>
             </form>
           </>
         ) : (
-          <div className="py-6 text-center flex flex-col items-center">
+          <div className="py-5 text-center flex flex-col items-center">
             <div className="w-14 h-14 rounded-full bg-[#10B981]/15 text-[#10B981] flex items-center justify-center mb-4">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -231,11 +231,32 @@ export function OrderModal({ isOpen, onClose, customization }) {
               Build Specification Locked!
             </h3>
             <p className="text-sm text-[#52525B] mt-2 max-w-sm">
-              Your <span className="font-semibold text-[#171717]">{selectedSize}</span> FORMCRAFT-01 / SPEC-X build sheet has been reserved for <span className="font-semibold text-[#171717]">{email}</span>.
+              Your <span className="font-semibold text-[#171717]">{selectedSize}</span> FORMCRAFT-01 / SPEC-X preview sheet was generated for <span className="font-semibold text-[#171717]">{email}</span>.
             </p>
+
+            {/* Dummy Product Disclaimer */}
+            <div className="mt-4 w-full p-3.5 rounded-2xl bg-[#FFF8F5] border border-[#FF5A1F]/30 text-left">
+              <p className="text-xs font-bold text-[#171717]">
+                Demo Product Notice
+              </p>
+              <p className="text-xs text-[#52525B] mt-0.5 leading-relaxed">
+                This is a dummy showcase product — no real booking, order, or payment has been placed.
+              </p>
+            </div>
+
+            {/* Developer Inquiry CTA */}
+            <div className="mt-3 w-full p-3.5 rounded-2xl bg-white border border-[#E6E4DC] text-left">
+              <p className="text-xs font-bold text-[#171717]">
+                Want a 3D configurator like this for your business?
+              </p>
+              <p className="text-xs text-[#52525B] mt-0.5 leading-relaxed">
+                Contact the developer if you&apos;re interested in building a custom interactive 3D showcase or e-commerce experience.
+              </p>
+            </div>
+
             <button
               onClick={handleClose}
-              className="mt-6 px-6 py-2.5 bg-[#171717] text-white text-xs font-bold uppercase tracking-wider rounded-full hover:bg-zinc-800 transition cursor-pointer"
+              className="mt-5 px-6 py-2.5 bg-[#171717] text-white text-xs font-bold uppercase tracking-wider rounded-full hover:bg-zinc-800 transition cursor-pointer"
             >
               Back to Studio
             </button>
