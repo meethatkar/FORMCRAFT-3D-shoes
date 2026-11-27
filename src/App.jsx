@@ -52,7 +52,7 @@ export default function App() {
         <Hero />
 
         {/* Section 3: Interactive 3D Configurator (Lazy Loaded) */}
-        <Suspense fallback={<SectionSkeleton height="h-[640px]" label="Initializing 3D Studio & WebGL..." />}>
+        <Suspense fallback={<SectionSkeleton height="h-[640px]" label="Opening 3D Footwear Studio..." />}>
           <Configurator />
         </Suspense>
 

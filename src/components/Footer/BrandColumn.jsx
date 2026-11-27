@@ -1,9 +1,8 @@
 import React from 'react';
-import { Github, Twitter, Instagram, Globe } from 'lucide-react';
+import { Twitter, Instagram, Globe } from 'lucide-react';
 
 export function BrandColumn() {
   const socials = [
-    { icon: Github, label: 'GitHub', href: 'https://github.com' },
     { icon: Twitter, label: 'Twitter', href: 'https://twitter.com' },
     { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
     { icon: Globe, label: 'Website', href: '#' },
@@ -21,7 +20,7 @@ export function BrandColumn() {
           </span>
         </div>
         <p className="text-xs sm:text-sm text-[#71717A] max-w-sm leading-relaxed">
-          A modern interactive product customization laboratory. Built with React, Three.js, React Three Fiber, and GSAP to push the boundaries of real-time 3D web craft.
+          A bespoke footwear customization house blending tactile craft, curated materials, and an interactive 3D studio built for modern sneaker culture.
         </p>
       </div>
 

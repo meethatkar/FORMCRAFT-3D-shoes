@@ -3,8 +3,8 @@ import React from 'react';
 export function HeroMetrics() {
   const metrics = [
     { value: '5+', label: 'Custom Zones', highlight: false },
-    { value: '60 FPS', label: 'WebGL Engine', highlight: true },
-    { value: '100%', label: 'PBR Calibrated', highlight: false },
+    { value: '360°', label: 'Live 3D Studio', highlight: true },
+    { value: '100%', label: 'Bespoke Crafted', highlight: false },
   ];
 
   return (

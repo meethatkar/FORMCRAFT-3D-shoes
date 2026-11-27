@@ -27,7 +27,7 @@ export function HeroTypography({ headlineRef, subtextRef, ctaRef }) {
         ref={subtextRef}
         className="mt-6 text-base sm:text-lg text-[#52525B] max-w-xl font-normal leading-relaxed"
       >
-        Step into a new dimension of product customization. Explore tactile materials, experiment with responsive colors, and create something uniquely yours in real-time WebGL.
+        Step into a new dimension of bespoke footwear. Explore tactile materials, experiment with expressive colorways, and craft a pair that is uniquely yours.
       </p>
 
       {/* Action CTAs */}

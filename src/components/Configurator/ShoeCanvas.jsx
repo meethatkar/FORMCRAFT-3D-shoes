@@ -12,9 +12,9 @@ function CanvasLoader() {
       <div className="flex flex-col items-center justify-center bg-white/90 backdrop-blur-md px-6 py-4 rounded-2xl shadow-float border border-[#E4E2DC]">
         <div className="w-10 h-10 border-3 border-[#FF5A1F] border-t-transparent rounded-full animate-spin mb-3" />
         <span className="text-xs uppercase font-mono tracking-widest text-[#171717] font-semibold">
-          Loading 3D Canvas
+          Preparing 3D Studio
         </span>
-        <span className="text-[11px] text-[#71717A] mt-0.5">Calibrating PBR Shaders...</span>
+        <span className="text-[11px] text-[#71717A] mt-0.5">Loading Signature Materials...</span>
       </div>
     </Html>
   );

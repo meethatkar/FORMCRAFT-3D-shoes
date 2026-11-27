@@ -17,7 +17,7 @@ export function MaterialHeader() {
           </h2>
         </div>
         <p className="text-[#52525B] text-sm sm:text-base max-w-md font-normal leading-relaxed">
-          From the microscopic grain of PBR leather shaders to the density of our dual-foam midsoles, tactile reality meets virtual precision.
+          From the microscopic grain of full-grain leathers to the density of our dual-foam midsoles, tactile craft meets bespoke precision.
         </p>
       </div>
     </div>

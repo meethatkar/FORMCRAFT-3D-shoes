@@ -26,8 +26,8 @@ export const HeroVisual = memo(function HeroVisual({ visualRef }) {
         {/* Floating Editorial Badge 1 (Top Left) */}
         <HeroFloatingBadge
           indicatorColor="#10B981"
-          label="Dynamic Shader"
-          value="PBR Metal/Roughness"
+          label="Tactile Finish"
+          value="Full-Grain & Mesh"
           className="floating-badge-1 absolute top-4 left-4 sm:top-6 sm:left-6 z-20"
         />
 
