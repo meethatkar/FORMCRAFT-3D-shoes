@@ -81,19 +81,23 @@ export function Configurator() {
 
         gsap.set(pipEl, {
           position: 'fixed',
-          left: 12,
+          right: 12,
           bottom: 12,
+          left: 'auto',
           top: 'auto',
-          width: rect.width,
+          width: 148,
+          height: 148,
           zIndex: 40,
-          transformOrigin: 'bottom left',
+          transformOrigin: 'bottom right',
           pointerEvents: 'auto',
+          scale: 0.85,
+          opacity: 0,
         });
 
         gsap.to(pipEl, {
-          scale: 0.38,
+          scale: 1,
           opacity: 1,
-          duration: 0.32,
+          duration: 0.3,
           ease: 'power3.out',
           overwrite: 'auto',
         });
@@ -103,7 +107,7 @@ export function Configurator() {
         setIsMiniPip(false);
         gsap.killTweensOf(pipEl);
         gsap.set(pipEl, {
-          clearProps: 'position,left,bottom,top,width,zIndex,transformOrigin,scale,opacity,pointerEvents',
+          clearProps: 'position,right,left,bottom,top,width,height,zIndex,transformOrigin,scale,opacity,pointerEvents',
         });
         slotEl.style.minHeight = '';
       };
@@ -112,7 +116,7 @@ export function Configurator() {
         isSectionPast = true;
         gsap.to(pipEl, {
           opacity: 0,
-          scale: 0.32,
+          scale: 0.85,
           duration: 0.25,
           ease: 'power2.in',
           overwrite: 'auto',
@@ -126,29 +130,31 @@ export function Configurator() {
 
       const restorePipFromFade = () => {
         isSectionPast = false;
-        const rect = slotEl.getBoundingClientRect();
         gsap.set(pipEl, {
           position: 'fixed',
-          left: 12,
+          right: 12,
           bottom: 12,
-          width: rect.width,
+          left: 'auto',
+          top: 'auto',
+          width: 148,
+          height: 148,
           zIndex: 40,
-          transformOrigin: 'bottom left',
+          transformOrigin: 'bottom right',
           pointerEvents: 'auto',
         });
         gsap.to(pipEl, {
           opacity: 1,
-          scale: 0.38,
+          scale: 1,
           duration: 0.28,
           ease: 'power3.out',
           overwrite: 'auto',
         });
       };
 
-      // Trigger 1: When the 3D canvas reaches top 2% of viewport
+      // Trigger 1: Shift to bottom-right PiP once 70% of the 3D canvas has scrolled past the top
       const pinTrigger = ScrollTrigger.create({
         trigger: slotEl,
-        start: 'top 2%',
+        start: '70% top',
         onEnter: enterPip,
         onLeaveBack: exitPipToInline,
       });

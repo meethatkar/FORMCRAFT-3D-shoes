@@ -21,10 +21,17 @@ function CanvasLoader() {
 }
 
 // Dynamically adjusts camera distance and FOV based on canvas width & aspect ratio
-function AdaptiveCamera() {
+function AdaptiveCamera({ isMiniPip }) {
   const { size, camera } = useThree();
 
   useEffect(() => {
+    if (isMiniPip) {
+      camera.position.set(0, 0.25, 2.75);
+      camera.fov = 42;
+      camera.updateProjectionMatrix();
+      return;
+    }
+
     const aspect = size.width / Math.max(size.height, 1);
     if (aspect < 0.85) {
       // Narrow mobile portrait
@@ -40,7 +47,7 @@ function AdaptiveCamera() {
       camera.fov = 40;
     }
     camera.updateProjectionMatrix();
-  }, [size.width, size.height, camera]);
+  }, [size.width, size.height, camera, isMiniPip]);
 
   return null;
 }
@@ -233,8 +240,10 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
       className={
         isFullscreen
           ? 'fixed inset-0 z-50 w-screen h-dvh bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] select-none overflow-hidden'
-          : `relative w-full h-[340px] sm:h-[460px] md:h-[520px] lg:h-[580px] xl:h-[620px] rounded-3xl overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] border select-none ${
-              isMiniPip ? 'border-[#171717]/20 shadow-2xl' : 'border-[#E6E4DC] shadow-soft'
+          : `relative w-full rounded-3xl overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] border select-none ${
+              isMiniPip
+                ? 'h-full rounded-2xl border-[#171717]/20 shadow-2xl'
+                : 'h-[340px] sm:h-[460px] md:h-[520px] lg:h-[580px] xl:h-[620px] border-[#E6E4DC] shadow-soft'
             }`
       }
       style={{ touchAction: isMiniPip && !isFullscreen ? 'auto' : 'none' }}
@@ -266,9 +275,9 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
             document.getElementById('customizer')?.scrollIntoView({ behavior: 'smooth' });
           }}
           aria-label="Return to 3D Studio"
-          className="absolute inset-0 z-20 flex items-end justify-center pb-3 bg-transparent cursor-pointer"
+          className="absolute inset-0 z-20 flex items-end justify-center pb-2 bg-transparent cursor-pointer"
         >
-          <span className="px-5 py-2 rounded-full bg-[#171717]/85 text-white text-2xl font-mono uppercase tracking-wider shadow-md">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#171717]/85 text-white text-[10px] font-mono uppercase tracking-wider shadow-md">
             Live 3D ↑
           </span>
         </button>
@@ -294,7 +303,7 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
         }}
       >
         {/* Adaptive Viewport Camera adjustment */}
-        <AdaptiveCamera />
+        <AdaptiveCamera isMiniPip={isMiniPip && !isFullscreen} />
 
         {/* Invalidate WebGL render on color state changes */}
         <FrameInvalidator customization={customization} />
