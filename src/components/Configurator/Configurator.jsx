@@ -136,8 +136,8 @@ export function Configurator() {
 
       {/* Main Dual-Pane Responsive Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* Left Column: Interactive 3D Canvas */}
-        <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4 w-full">
+        {/* Left Column: Interactive 3D Canvas (Sticky until right column finishes scrolling) */}
+        <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4 w-full lg:sticky lg:top-24">
           <ShoeCanvas
             ref={canvasRef}
             customization={customization}

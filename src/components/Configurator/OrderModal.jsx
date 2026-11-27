@@ -1,15 +1,28 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
+import { X, CheckCircle2, Sparkles, ShieldCheck, Ruler } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-const SIZES = ['US 7', 'US 8', 'US 9', 'US 10', 'US 11', 'US 12', 'US 13'];
+// Standard industry footwear size chart (US Men's / Unisex, UK, EU, Mondopoint CM, Inches)
+const SIZE_CHART = [
+  { us: 'US 7', uk: '6', eu: '40', cm: '25.0', inch: '9.84' },
+  { us: 'US 8', uk: '7', eu: '41', cm: '26.0', inch: '10.24' },
+  { us: 'US 9', uk: '8', eu: '42.5', cm: '27.0', inch: '10.63' },
+  { us: 'US 10', uk: '9', eu: '44', cm: '28.0', inch: '11.02' },
+  { us: 'US 11', uk: '10', eu: '45', cm: '29.0', inch: '11.42' },
+  { us: 'US 12', uk: '11', eu: '46', cm: '30.0', inch: '11.81' },
+  { us: 'US 13', uk: '12', eu: '47.5', cm: '31.0', inch: '12.20' },
+];
 
 export function OrderModal({ isOpen, onClose, customization }) {
   const [selectedSize, setSelectedSize] = useState('US 10');
+  const [showSizeChart, setShowSizeChart] = useState(false);
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   if (!isOpen) return null;
+
+  const activeSizeObj =
+    SIZE_CHART.find((s) => s.us === selectedSize) || SIZE_CHART[3];
 
   const specs = [
     { label: 'Upper', color: customization.mesh },
@@ -43,7 +56,7 @@ export function OrderModal({ isOpen, onClose, customization }) {
       aria-modal="true"
       aria-labelledby="order-modal-title"
     >
-      <div className="relative w-full max-w-lg rounded-3xl bg-[#FAF9F5] border border-[#E6E4DC] shadow-2xl p-6 sm:p-8 text-[#171717]">
+      <div className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl bg-[#FAF9F5] border border-[#E6E4DC] shadow-2xl p-6 sm:p-8 text-[#171717]">
         <button
           onClick={handleClose}
           className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white border border-[#E6E4DC] flex items-center justify-center text-[#71717A] hover:text-[#171717] transition cursor-pointer"
@@ -90,27 +103,91 @@ export function OrderModal({ isOpen, onClose, customization }) {
             </div>
 
             <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
-              {/* Size Selector */}
+              {/* Size Selector + Industry Size Chart */}
               <div>
-                <span className="block text-[10px] font-mono uppercase tracking-widest text-[#71717A] mb-2">
-                  Select Size
-                </span>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#71717A]">
+                      Select Size
+                    </span>
+                    <span className="text-[10px] font-mono text-[#171717] bg-white px-2 py-0.5 rounded-full border border-[#E6E4DC]">
+                      EU {activeSizeObj.eu} • {activeSizeObj.cm} cm / {activeSizeObj.inch}&quot;
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowSizeChart((prev) => !prev)}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FF5A1F] hover:text-[#E04810] transition cursor-pointer"
+                  >
+                    <Ruler className="w-3.5 h-3.5" />
+                    <span>{showSizeChart ? 'Hide Chart' : 'Size Chart'}</span>
+                  </button>
+                </div>
+
                 <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
-                  {SIZES.map((size) => (
+                  {SIZE_CHART.map((size) => (
                     <button
                       type="button"
-                      key={size}
-                      onClick={() => setSelectedSize(size)}
+                      key={size.us}
+                      onClick={() => setSelectedSize(size.us)}
                       className={`py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                        selectedSize === size
+                        selectedSize === size.us
                           ? 'bg-[#171717] text-white border-[#171717]'
                           : 'bg-white text-[#171717] border-[#E6E4DC] hover:border-[#171717]'
                       }`}
                     >
-                      {size}
+                      {size.us}
                     </button>
                   ))}
                 </div>
+
+                {showSizeChart && (
+                  <div className="mt-3 rounded-2xl bg-white border border-[#E6E4DC] overflow-hidden">
+                    <div className="px-3 py-2 bg-[#F5F4F0] border-b border-[#E6E4DC] flex items-center justify-between">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#52525B] font-semibold">
+                        Industry Footwear Size Chart
+                      </span>
+                      <span className="text-[10px] font-mono text-[#71717A]">
+                        Tap row to select
+                      </span>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs font-mono">
+                        <thead>
+                          <tr className="border-b border-[#F0EFE9] text-[10px] text-[#71717A] uppercase">
+                            <th className="py-2 px-3">US</th>
+                            <th className="py-2 px-3">UK</th>
+                            <th className="py-2 px-3">EU</th>
+                            <th className="py-2 px-3">CM</th>
+                            <th className="py-2 px-3">Inches</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {SIZE_CHART.map((row) => {
+                            const isSelected = row.us === selectedSize;
+                            return (
+                              <tr
+                                key={row.us}
+                                onClick={() => setSelectedSize(row.us)}
+                                className={`border-b last:border-b-0 border-[#F0EFE9] cursor-pointer transition ${
+                                  isSelected
+                                    ? 'bg-[#FFF8F5] text-[#FF5A1F] font-bold'
+                                    : 'hover:bg-[#FAF9F5] text-[#171717]'
+                                }`}
+                              >
+                                <td className="py-1.5 px-3">{row.us.replace('US ', '')}</td>
+                                <td className="py-1.5 px-3">{row.uk}</td>
+                                <td className="py-1.5 px-3">{row.eu}</td>
+                                <td className="py-1.5 px-3">{row.cm} cm</td>
+                                <td className="py-1.5 px-3">{row.inch}&quot;</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Email Input */}
