@@ -1,4 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ConfiguratorHeader } from './ConfiguratorHeader';
 import { ShoeCanvas } from './ShoeCanvas';
 import { SpecificationBar } from './SpecificationBar';
@@ -8,6 +10,8 @@ import { OrderModal } from './OrderModal';
 import { COLOR_REGIONS, INITIAL_CUSTOMIZATION, PRESET_THEMES } from '../../data/colors';
 import { parseBuildFromUrl } from '../../utils/shareBuild';
 import { Sliders, Sparkles, X } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Configurator() {
   const [initialParsed] = useState(() => parseBuildFromUrl());
@@ -23,7 +27,12 @@ export function Configurator() {
     () => Boolean(initialParsed?.isShared)
   );
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [isMiniPip, setIsMiniPip] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const canvasRef = useRef();
+  const sectionRef = useRef();
+  const canvasSlotRef = useRef();
+  const pipWrapperRef = useRef();
 
   // Scroll to customizer when landing on a shared build link
   useEffect(() => {
@@ -50,6 +59,117 @@ export function Configurator() {
     window.addEventListener('formcraft:apply-preset', handlePresetEvent);
     return () => window.removeEventListener('formcraft:apply-preset', handlePresetEvent);
   }, []);
+
+  // Mobile-only GSAP ScrollTrigger: shrink 3D canvas to bottom-left PiP on scroll, fade out after section
+  useEffect(() => {
+    if (isFullscreen) return;
+    const sectionEl = sectionRef.current;
+    const slotEl = canvasSlotRef.current;
+    const pipEl = pipWrapperRef.current;
+    if (!sectionEl || !slotEl || !pipEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(max-width: 1023px)', () => {
+      let isSectionPast = false;
+
+      const enterPip = () => {
+        if (isSectionPast) return;
+        const rect = slotEl.getBoundingClientRect();
+        slotEl.style.minHeight = `${rect.height}px`;
+        setIsMiniPip(true);
+
+        gsap.set(pipEl, {
+          position: 'fixed',
+          left: 12,
+          bottom: 12,
+          top: 'auto',
+          width: rect.width,
+          zIndex: 40,
+          transformOrigin: 'bottom left',
+          pointerEvents: 'auto',
+        });
+
+        gsap.to(pipEl, {
+          scale: 0.38,
+          opacity: 1,
+          duration: 0.32,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        });
+      };
+
+      const exitPipToInline = () => {
+        setIsMiniPip(false);
+        gsap.killTweensOf(pipEl);
+        gsap.set(pipEl, {
+          clearProps: 'position,left,bottom,top,width,zIndex,transformOrigin,scale,opacity,pointerEvents',
+        });
+        slotEl.style.minHeight = '';
+      };
+
+      const fadeOutPip = () => {
+        isSectionPast = true;
+        gsap.to(pipEl, {
+          opacity: 0,
+          scale: 0.32,
+          duration: 0.25,
+          ease: 'power2.in',
+          overwrite: 'auto',
+          onComplete: () => {
+            if (isSectionPast) {
+              gsap.set(pipEl, { zIndex: -1, pointerEvents: 'none' });
+            }
+          },
+        });
+      };
+
+      const restorePipFromFade = () => {
+        isSectionPast = false;
+        const rect = slotEl.getBoundingClientRect();
+        gsap.set(pipEl, {
+          position: 'fixed',
+          left: 12,
+          bottom: 12,
+          width: rect.width,
+          zIndex: 40,
+          transformOrigin: 'bottom left',
+          pointerEvents: 'auto',
+        });
+        gsap.to(pipEl, {
+          opacity: 1,
+          scale: 0.38,
+          duration: 0.28,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        });
+      };
+
+      // Trigger 1: When the 3D canvas reaches top 2% of viewport
+      const pinTrigger = ScrollTrigger.create({
+        trigger: slotEl,
+        start: 'top 2%',
+        onEnter: enterPip,
+        onLeaveBack: exitPipToInline,
+      });
+
+      // Trigger 2: Fade out & hide behind (z-index: -1) once whole customizer section is scrolled past
+      const fadeTrigger = ScrollTrigger.create({
+        trigger: sectionEl,
+        start: 'bottom 80%',
+        onEnter: fadeOutPip,
+        onLeaveBack: restorePipFromFade,
+      });
+
+      return () => {
+        pinTrigger.kill();
+        fadeTrigger.kill();
+        exitPipToInline();
+      };
+    });
+
+    return () => mm.revert();
+  }, [isFullscreen]);
 
   const handleUpdateColor = useCallback((regionId, hex) => {
     setCustomization((prev) => {
@@ -102,6 +222,7 @@ export function Configurator() {
   return (
     <section
       id="customizer"
+      ref={sectionRef}
       className="relative py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 max-w-[1900px] mx-auto"
     >
       {/* Modular Section Header Component */}
@@ -136,17 +257,23 @@ export function Configurator() {
 
       {/* Main Dual-Pane Responsive Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* Left Column: Interactive 3D Canvas (Sticky until right column finishes scrolling) */}
+        {/* Left Column: Interactive 3D Canvas (Sticky on desktop, GSAP PiP on mobile) */}
         <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4 w-full lg:sticky lg:top-24">
-          <ShoeCanvas
-            ref={canvasRef}
-            customization={customization}
-            activeRegion={activeRegionId}
-            onSelectRegion={handleSelectRegion}
-            onUpdateColor={handleUpdateColor}
-            autoRotate={autoRotate}
-            onToggleAutoRotate={handleToggleAutoRotate}
-          />
+          <div ref={canvasSlotRef} className="w-full">
+            <div ref={pipWrapperRef} className="w-full">
+              <ShoeCanvas
+                ref={canvasRef}
+                customization={customization}
+                activeRegion={activeRegionId}
+                onSelectRegion={handleSelectRegion}
+                onUpdateColor={handleUpdateColor}
+                autoRotate={autoRotate}
+                onToggleAutoRotate={handleToggleAutoRotate}
+                isMiniPip={isMiniPip}
+                onFullscreenChange={setIsFullscreen}
+              />
+            </div>
+          </div>
 
           {/* Memoized Specification Bar */}
           <SpecificationBar customization={customization} />

@@ -62,6 +62,8 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
     onUpdateColor,
     autoRotate,
     onToggleAutoRotate,
+    isMiniPip = false,
+    onFullscreenChange,
   },
   ref
 ) {
@@ -70,20 +72,31 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
   const [activeView, setActiveView] = useState('front');
   const [isFullscreen, setIsFullscreen] = useState(false);
 
+  const toggleFullscreen = () => {
+    setIsFullscreen((prev) => {
+      const next = !prev;
+      onFullscreenChange?.(next);
+      return next;
+    });
+  };
+
   // Lock body scroll & listen for Escape when in full-screen mode
   useEffect(() => {
     if (!isFullscreen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setIsFullscreen(false);
+      if (e.key === 'Escape') {
+        setIsFullscreen(false);
+        onFullscreenChange?.(false);
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isFullscreen]);
+  }, [isFullscreen, onFullscreenChange]);
 
   const maxDpr =
     typeof window !== 'undefined'
@@ -220,9 +233,11 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
       className={
         isFullscreen
           ? 'fixed inset-0 z-50 w-screen h-dvh bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] select-none overflow-hidden'
-          : 'relative w-full h-[340px] sm:h-[460px] md:h-[520px] lg:h-[580px] xl:h-[620px] rounded-3xl overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] border border-[#E6E4DC] select-none shadow-soft'
+          : `relative w-full h-[340px] sm:h-[460px] md:h-[520px] lg:h-[580px] xl:h-[620px] rounded-3xl overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] border select-none ${
+              isMiniPip ? 'border-[#171717]/20 shadow-2xl' : 'border-[#E6E4DC] shadow-soft'
+            }`
       }
-      style={{ touchAction: 'none' }}
+      style={{ touchAction: isMiniPip && !isFullscreen ? 'auto' : 'none' }}
     >
       {/* Decorative Canvas Grid Overlay */}
       <div className="absolute inset-0 pointer-events-none noise-overlay" />
@@ -230,16 +245,34 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
       {/* Subtle Studio Lighting Vignette */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.85)_0%,transparent_75%)]" />
 
-      {/* Modular Canvas Overlay Controls */}
-      <CanvasControls
-        onReset={handleReset}
-        autoRotate={autoRotate}
-        onToggleAutoRotate={onToggleAutoRotate}
-        onSetView={handleSetView}
-        activeView={activeView}
-        isFullscreen={isFullscreen}
-        onToggleFullscreen={() => setIsFullscreen((prev) => !prev)}
-      />
+      {/* Modular Canvas Overlay Controls (hidden in mini PiP mode) */}
+      {(!isMiniPip || isFullscreen) && (
+        <CanvasControls
+          onReset={handleReset}
+          autoRotate={autoRotate}
+          onToggleAutoRotate={onToggleAutoRotate}
+          onSetView={handleSetView}
+          activeView={activeView}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
+        />
+      )}
+
+      {/* Mini PiP tap-to-scroll-back overlay */}
+      {isMiniPip && !isFullscreen && (
+        <button
+          type="button"
+          onClick={() => {
+            document.getElementById('customizer')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          aria-label="Return to 3D Studio"
+          className="absolute inset-0 z-20 flex items-end justify-center pb-3 bg-transparent cursor-pointer"
+        >
+          <span className="px-5 py-2 rounded-full bg-[#171717]/85 text-white text-2xl font-mono uppercase tracking-wider shadow-md">
+            Live 3D ↑
+          </span>
+        </button>
+      )}
 
       {/* Three.js R3F WebGL Canvas with Performance Optimizations */}
       <Canvas
