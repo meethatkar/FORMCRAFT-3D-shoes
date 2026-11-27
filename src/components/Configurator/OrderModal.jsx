@@ -1,0 +1,171 @@
+import React, { useState } from 'react';
+import { X, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
+import confetti from 'canvas-confetti';
+
+const SIZES = ['US 7', 'US 8', 'US 9', 'US 10', 'US 11', 'US 12', 'US 13'];
+
+export function OrderModal({ isOpen, onClose, customization }) {
+  const [selectedSize, setSelectedSize] = useState('US 10');
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  if (!isOpen) return null;
+
+  const specs = [
+    { label: 'Upper', color: customization.mesh },
+    { label: 'Sole', color: customization.sole },
+    { label: 'Laces', color: customization.laces },
+    { label: 'Heel', color: customization.heel },
+    { label: 'Logo', color: customization.stripes },
+  ];
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitted(true);
+    confetti({
+      particleCount: 90,
+      spread: 75,
+      origin: { y: 0.6 },
+      colors: ['#FF5A1F', '#FFFFFF', '#10B981'],
+    });
+  };
+
+  const handleClose = () => {
+    setSubmitted(false);
+    onClose();
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="order-modal-title"
+    >
+      <div className="relative w-full max-w-lg rounded-3xl bg-[#FAF9F5] border border-[#E6E4DC] shadow-2xl p-6 sm:p-8 text-[#171717]">
+        <button
+          onClick={handleClose}
+          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white border border-[#E6E4DC] flex items-center justify-center text-[#71717A] hover:text-[#171717] transition cursor-pointer"
+          aria-label="Close reservation modal"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        {!submitted ? (
+          <>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FF5A1F]/15 text-[#FF5A1F] text-[10px] font-mono uppercase tracking-wider font-semibold mb-3">
+              <Sparkles className="w-3 h-3" />
+              <span>FORMCRAFT-01 / SPEC-X • 1 of 1</span>
+            </div>
+
+            <h3
+              id="order-modal-title"
+              className="text-2xl font-extrabold font-display tracking-tight"
+            >
+              Reserve Your Custom Pair
+            </h3>
+            <p className="text-xs sm:text-sm text-[#52525B] mt-1">
+              Lock in your 5-zone colorway specification for handcrafted on-demand production ($245.00).
+            </p>
+
+            {/* 5-Zone Color Recipe */}
+            <div className="mt-5 p-3.5 rounded-2xl bg-white border border-[#E6E4DC]">
+              <span className="block text-[10px] font-mono uppercase tracking-widest text-[#71717A] mb-2.5">
+                Active Build Specification
+              </span>
+              <div className="grid grid-cols-5 gap-2">
+                {specs.map((item) => (
+                  <div key={item.label} className="flex flex-col items-center gap-1">
+                    <span
+                      className="w-6 h-6 rounded-full border border-black/15 shadow-2xs"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span className="text-[10px] font-mono font-semibold text-[#171717]">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
+              {/* Size Selector */}
+              <div>
+                <span className="block text-[10px] font-mono uppercase tracking-widest text-[#71717A] mb-2">
+                  Select Size
+                </span>
+                <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+                  {SIZES.map((size) => (
+                    <button
+                      type="button"
+                      key={size}
+                      onClick={() => setSelectedSize(size)}
+                      className={`py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                        selectedSize === size
+                          ? 'bg-[#171717] text-white border-[#171717]'
+                          : 'bg-white text-[#171717] border-[#E6E4DC] hover:border-[#171717]'
+                      }`}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Email Input */}
+              <div>
+                <label
+                  htmlFor="reserve-email"
+                  className="block text-[10px] font-mono uppercase tracking-widest text-[#71717A] mb-1.5"
+                >
+                  Email for Build Sheet & Production Slot
+                </label>
+                <input
+                  id="reserve-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-[#E6E4DC] focus:border-[#FF5A1F] focus:outline-none text-sm"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3.5 px-5 bg-[#FF5A1F] hover:bg-[#E04810] text-white font-bold text-sm rounded-xl transition shadow-glow flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Confirm 1-of-1 Reservation • $245.00</span>
+              </button>
+
+              <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#71717A] font-mono">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
+                <span>5–7 business days handcrafted • Complimentary global shipping</span>
+              </div>
+            </form>
+          </>
+        ) : (
+          <div className="py-6 text-center flex flex-col items-center">
+            <div className="w-14 h-14 rounded-full bg-[#10B981]/15 text-[#10B981] flex items-center justify-center mb-4">
+              <CheckCircle2 className="w-8 h-8" />
+            </div>
+            <h3 className="text-2xl font-extrabold font-display">
+              Build Specification Locked!
+            </h3>
+            <p className="text-sm text-[#52525B] mt-2 max-w-sm">
+              Your <span className="font-semibold text-[#171717]">{selectedSize}</span> FORMCRAFT-01 / SPEC-X build sheet has been reserved for <span className="font-semibold text-[#171717]">{email}</span>.
+            </p>
+            <button
+              onClick={handleClose}
+              className="mt-6 px-6 py-2.5 bg-[#171717] text-white text-xs font-bold uppercase tracking-wider rounded-full hover:bg-zinc-800 transition cursor-pointer"
+            >
+              Back to Studio
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+

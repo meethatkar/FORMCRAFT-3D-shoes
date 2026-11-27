@@ -43,7 +43,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F4F0] text-[#171717] flex flex-col font-sans selection:bg-[#FF5A1F] selection:text-white">
+    <div className="min-h-screen w-full max-w-[1900px] mx-auto bg-[#F5F4F0] text-[#171717] flex flex-col font-sans selection:bg-[#FF5A1F] selection:text-white">
       {/* Critical Path: Sticky Header & Editorial Hero render immediately (0ms blocking time) */}
       <Header />
 

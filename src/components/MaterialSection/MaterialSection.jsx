@@ -61,7 +61,7 @@ export function MaterialSection() {
     <section
       id="craftsmanship"
       ref={sectionRef}
-      className="py-20 lg:py-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto border-t border-[#E6E4DC]"
+      className="py-20 lg:py-32 px-4 sm:px-6 lg:px-12 max-w-[1900px] mx-auto border-t border-[#E6E4DC]"
     >
       {/* Modular Material Header Component */}
       <MaterialHeader />

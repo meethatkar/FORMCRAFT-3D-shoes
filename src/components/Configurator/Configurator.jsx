@@ -1,18 +1,55 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { ConfiguratorHeader } from './ConfiguratorHeader';
 import { ShoeCanvas } from './ShoeCanvas';
 import { SpecificationBar } from './SpecificationBar';
 import { ColorSelector } from './ColorSelector';
 import { ConfiguratorControls } from './ConfiguratorControls';
-import { COLOR_REGIONS, INITIAL_CUSTOMIZATION } from '../../data/colors';
-import { Sliders } from 'lucide-react';
+import { OrderModal } from './OrderModal';
+import { COLOR_REGIONS, INITIAL_CUSTOMIZATION, PRESET_THEMES } from '../../data/colors';
+import { parseBuildFromUrl } from '../../utils/shareBuild';
+import { Sliders, Sparkles, X } from 'lucide-react';
 
 export function Configurator() {
-  const [customization, setCustomization] = useState(INITIAL_CUSTOMIZATION);
+  const [initialParsed] = useState(() => parseBuildFromUrl());
+  const [customization, setCustomization] = useState(
+    () => initialParsed?.customization || INITIAL_CUSTOMIZATION
+  );
   const [activeRegionId, setActiveRegionId] = useState('mesh');
   const [autoRotate, setAutoRotate] = useState(false);
-  const [activePresetId, setActivePresetId] = useState('craft-orange');
+  const [activePresetId, setActivePresetId] = useState(
+    () => initialParsed?.presetId || 'craft-orange'
+  );
+  const [showSharedBanner, setShowSharedBanner] = useState(
+    () => Boolean(initialParsed?.isShared)
+  );
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   const canvasRef = useRef();
+
+  // Scroll to customizer when landing on a shared build link
+  useEffect(() => {
+    if (initialParsed?.isShared) {
+      const el = document.getElementById('customizer');
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 150);
+      }
+    }
+  }, [initialParsed]);
+
+  // Listen for preset quick-launch events from Hero or ProductGallery
+  useEffect(() => {
+    const handlePresetEvent = (event) => {
+      const presetId = event.detail?.presetId;
+      if (!presetId) return;
+      const preset = PRESET_THEMES.find((p) => p.id === presetId);
+      if (preset) {
+        setCustomization(preset.colors);
+        setActivePresetId(preset.id);
+        setShowSharedBanner(false);
+      }
+    };
+    window.addEventListener('formcraft:apply-preset', handlePresetEvent);
+    return () => window.removeEventListener('formcraft:apply-preset', handlePresetEvent);
+  }, []);
 
   const handleUpdateColor = useCallback((regionId, hex) => {
     setCustomization((prev) => {
@@ -58,13 +95,44 @@ export function Configurator() {
     setAutoRotate((prev) => !prev);
   }, []);
 
+  const handleExportPng = useCallback(() => {
+    canvasRef.current?.captureSnapshot(customization);
+  }, [customization]);
+
   return (
     <section
       id="customizer"
-      className="relative py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto"
+      className="relative py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 max-w-[1900px] mx-auto"
     >
       {/* Modular Section Header Component */}
       <ConfiguratorHeader />
+
+      {/* Shared Build Remix Banner */}
+      {showSharedBanner && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#171717] text-white border border-zinc-800 shadow-soft">
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+            <Sparkles className="w-4 h-4 text-[#FF5A1F] shrink-0" />
+            <span>
+              <strong className="font-display">Shared Build Loaded</strong> — tweak any zone below to remix this colorway.
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleRandomize}
+              className="px-3 py-1 rounded-full bg-[#FF5A1F] hover:bg-[#E04810] text-white text-xs font-bold transition cursor-pointer"
+            >
+              Remix Random
+            </button>
+            <button
+              onClick={() => setShowSharedBanner(false)}
+              className="p-1 text-zinc-400 hover:text-white transition cursor-pointer"
+              aria-label="Dismiss shared build banner"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Dual-Pane Responsive Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -75,6 +143,7 @@ export function Configurator() {
             customization={customization}
             activeRegion={activeRegionId}
             onSelectRegion={handleSelectRegion}
+            onUpdateColor={handleUpdateColor}
             autoRotate={autoRotate}
             onToggleAutoRotate={handleToggleAutoRotate}
           />
@@ -84,9 +153,9 @@ export function Configurator() {
         </div>
 
         {/* Right Column: HTML Customization Panel */}
-        <div className="lg:col-span-5 xl:col-span-4 flex flex-col gap-6 w-full">
-          <div className="p-4 sm:p-6 bg-[#FAF9F5] rounded-3xl border border-[#E6E4DC] shadow-soft flex flex-col gap-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E6E4DC]">
+        <div className="lg:col-span-5 xl:col-span-4 flex flex-col gap-4 w-full">
+          <div className="p-4 sm:p-5 bg-[#FAF9F5] rounded-3xl border border-[#E6E4DC] shadow-soft flex flex-col gap-4">
+            <div className="flex items-center justify-between pb-2.5 border-b border-[#E6E4DC]">
               <div className="flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-[#FF5A1F]" />
                 <h3 className="text-base font-bold text-[#171717] font-display uppercase tracking-wider">
@@ -113,10 +182,19 @@ export function Configurator() {
               onRandomize={handleRandomize}
               onApplyPreset={handleApplyPreset}
               activePresetId={activePresetId}
+              onExportPng={handleExportPng}
+              onOpenOrderModal={() => setIsOrderModalOpen(true)}
             />
           </div>
         </div>
       </div>
+
+      {/* Reservation / Order Modal */}
+      <OrderModal
+        isOpen={isOrderModalOpen}
+        onClose={() => setIsOrderModalOpen(false)}
+        customization={customization}
+      />
     </section>
   );
 }

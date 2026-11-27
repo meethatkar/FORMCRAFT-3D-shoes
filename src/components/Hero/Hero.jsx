@@ -81,7 +81,7 @@ export function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-[90vh] pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto flex flex-col justify-between"
+      className="relative overflow-x-clip min-h-[90vh] pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-12 max-w-[1900px] mx-auto flex flex-col justify-between"
     >
       {/* Background Decorative Graphic Elements */}
       <div className="absolute top-20 right-10 w-96 h-96 bg-gradient-to-tr from-[#FF5A1F]/10 via-[#FF5A1F]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />

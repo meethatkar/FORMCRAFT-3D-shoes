@@ -54,6 +54,37 @@ export function HeroTypography({ headlineRef, subtextRef, ctaRef }) {
         </a>
       </div>
 
+      {/* Quick-Launch Preset Pills */}
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <span className="text-[10px] font-mono uppercase tracking-widest text-[#71717A] mr-1">
+          Quick Launch:
+        </span>
+        {[
+          { id: 'craft-orange', label: 'Craft Orange', dot: '#FF5A1F' },
+          { id: 'noir-stealth', label: 'Stealth Black', dot: '#18181B' },
+          { id: 'cyber-kinetic', label: 'Cyber Kinetic', dot: '#2563EB' },
+        ].map((item) => (
+          <a
+            key={item.id}
+            href="#customizer"
+            onClick={() => {
+              window.dispatchEvent(
+                new CustomEvent('formcraft:apply-preset', {
+                  detail: { presetId: item.id },
+                })
+              );
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF9F5] border border-[#E4E2DC] hover:border-[#171717] text-xs font-semibold text-[#171717] transition shadow-2xs"
+          >
+            <span
+              className="w-2.5 h-2.5 rounded-full border border-black/15"
+              style={{ backgroundColor: item.dot }}
+            />
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </div>
+
       {/* Metrics Strip Component */}
       <HeroMetrics />
     </div>

@@ -39,7 +39,7 @@ export function FinalCTA() {
   return (
     <section
       ref={sectionRef}
-      className="py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto"
+      className="py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 max-w-[1900px] mx-auto"
     >
       <div className="final-cta-content relative rounded-3xl bg-[#171717] text-white p-8 sm:p-14 lg:p-20 overflow-hidden shadow-float">
         {/* Decorative Radial Ambient Glow */}
