@@ -19,7 +19,7 @@ export const SpecificationBar = memo(function SpecificationBar({ customization }
   );
 
   return (
-    <div className="p-3.5 sm:p-4 bg-white rounded-2xl border border-[#E6E4DC] shadow-xs flex flex-wrap items-center justify-between gap-3">
+    <div className="hidden md:flex p-3.5 sm:p-4 bg-white rounded-2xl border border-[#E6E4DC] shadow-xs flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-2">
         <span className="text-[11px] font-mono uppercase tracking-wider text-[#71717A]">
           Active Build:
