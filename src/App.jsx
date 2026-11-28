@@ -68,7 +68,7 @@ export default function App() {
         </Suspense>
 
         {/* Kinetic Brand Ribbon */}
-        <div className="w-full py-4">
+        <div className="w-full my-6 sm:my-10">
           <TextLoop
             text="DESIGNED BY YOU ✦ CRAFTED TO ORDER ✦ 1 OF 1 EDITION"
             shape="wave"
@@ -86,6 +86,7 @@ export default function App() {
             crossColor="#171717"
             crossAngle={10}
             edgeFade={0.18}
+            cropY={90}
             draggable
             scrollBoost={0}
             pauseOnHover
