@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { SectionSkeleton } from './components/common/SectionSkeleton';
+import TextLoop from './components/common/TextLoop';
 
 // Code-splitting & Lazy Loading for below-the-fold modules
 const Configurator = lazy(() =>
@@ -50,6 +51,31 @@ export default function App() {
       <main className="flex-1">
         {/* Instant Paint Hero Section */}
         <Hero />
+
+        {/* Kinetic Brand Ribbon */}
+        <div className="w-full overflow-hidden py-1 sm:py-2">
+          <TextLoop
+            text="DESIGNED BY YOU ✦ CRAFTED TO ORDER ✦ 1 OF 1 EDITION"
+            shape="wave"
+            speed={95}
+            curviness={36}
+            fontSize={36}
+            fontWeight={800}
+            letterSpacing={2}
+            uppercase
+            ribbon
+            ribbonColor="#FF5A1F"
+            ribbonWidth={68}
+            cross
+            crossColor="#171717"
+            crossAngle={10}
+            edgeFade={0.18}
+            draggable
+            scrollBoost={1.2}
+            pauseOnHover
+            className="max-h-[160px] sm:max-h-[220px] flex items-center"
+          />
+        </div>
 
         {/* Section 3: Interactive 3D Configurator (Lazy Loaded) */}
         <Suspense fallback={<SectionSkeleton height="h-[640px]" label="Opening 3D Footwear Studio..." />}>
