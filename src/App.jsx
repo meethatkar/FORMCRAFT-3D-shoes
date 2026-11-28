@@ -89,7 +89,7 @@ export default function App() {
             cropY={90}
             draggable
             scrollBoost={0}
-            pauseOnHover
+            pauseOnHover={false}
           />
         </div>
 
