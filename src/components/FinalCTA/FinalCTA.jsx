@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import WebThreads from '../common/WebThreads';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,6 +43,23 @@ export function FinalCTA() {
       className="py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 max-w-[1900px] mx-auto"
     >
       <div className="final-cta-content relative rounded-3xl bg-[#171717] text-white p-8 sm:p-14 lg:p-20 overflow-hidden shadow-float">
+        {/* WebThreads Background Effect */}
+        <div className="absolute inset-0 pointer-events-none">
+          <WebThreads
+            colors={['#f97316', '#facc15']}
+            coreColor="#fff7ed"
+            threadCount={12}
+            spread={0.22}
+            speed={0.12}
+            taper={0.3}
+            glow={0.016}
+            falloff={0.72}
+            shimmer
+            fade={0.6}
+            grain={0.08}
+          />
+        </div>
+
         {/* Decorative Radial Ambient Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF5A1F]/15 rounded-full blur-3xl pointer-events-none" />
 
