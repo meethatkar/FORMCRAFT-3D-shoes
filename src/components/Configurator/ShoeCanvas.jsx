@@ -239,7 +239,7 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
       ref={containerRef}
       className={
         isFullscreen
-          ? 'fixed inset-0 z-50 w-screen h-dvh bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] select-none overflow-hidden'
+          ? 'fixed inset-0 z-[100] w-screen h-dvh bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] select-none overflow-hidden'
           : `relative w-full rounded-3xl overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#F3F1EC] to-[#EBE7DF] border select-none ${
               isMiniPip
                 ? 'h-full rounded-2xl border-[#171717]/20 shadow-2xl'
