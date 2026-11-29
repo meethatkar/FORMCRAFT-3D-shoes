@@ -62,11 +62,6 @@ export default function App() {
           <MaterialSection />
         </Suspense>
 
-        {/* Section 5: Explore More Designs (Lazy Loaded) */}
-        <Suspense fallback={<SectionSkeleton height="h-[480px]" label="Loading Product Variations..." />}>
-          <ProductGallery onSelectVariation={handleSelectVariation} />
-        </Suspense>
-
         {/* Kinetic Brand Ribbon */}
         <div className="w-full my-6 sm:my-10">
           <TextLoop
@@ -92,6 +87,11 @@ export default function App() {
             pauseOnHover={false}
           />
         </div>
+
+        {/* Section 5: Explore More Designs (Lazy Loaded) */}
+        <Suspense fallback={<SectionSkeleton height="h-[480px]" label="Loading Product Variations..." />}>
+          <ProductGallery onSelectVariation={handleSelectVariation} />
+        </Suspense>
 
         {/* Section 6: Final Closing CTA (Lazy Loaded) */}
         <Suspense fallback={<SectionSkeleton height="h-[360px]" label="Loading..." />}>
