@@ -45,19 +45,7 @@ export function FinalCTA() {
       <div className="final-cta-content relative rounded-3xl bg-[#171717] text-white p-8 sm:p-14 lg:p-20 overflow-hidden shadow-float">
         {/* WebThreads Background Effect */}
         <div className="absolute inset-0 pointer-events-none">
-          <WebThreads
-            colors={['#f97316', '#facc15']}
-            coreColor="#fff7ed"
-            threadCount={12}
-            spread={0.22}
-            speed={0.12}
-            taper={0.3}
-            glow={0.016}
-            falloff={0.72}
-            shimmer
-            fade={0.6}
-            grain={0.08}
-          />
+          <WebThreads />
         </div>
 
         {/* Subtle Dark Overlay for Text Readability */}
