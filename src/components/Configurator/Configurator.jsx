@@ -8,7 +8,7 @@ import { ColorSelector } from './ColorSelector';
 import { ConfiguratorControls } from './ConfiguratorControls';
 import { OrderModal } from './OrderModal';
 import { COLOR_REGIONS, INITIAL_CUSTOMIZATION, PRESET_THEMES } from '../../data/colors';
-import { parseBuildFromUrl } from '../../utils/shareBuild';
+import { parseBuildFromUrl, getDesignId } from '../../utils/shareBuild';
 import { Sliders, Sparkles, X } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -287,7 +287,10 @@ export function Configurator() {
           <div className="flex items-center gap-2.5 text-xs sm:text-sm">
             <Sparkles className="w-4 h-4 text-[#FF5A1F] shrink-0" />
             <span>
-              <strong className="font-display">Shared Build Loaded</strong> — tweak any zone below to remix this colorway.
+              <strong className="font-display">
+                Design {getDesignId(customization)} Loaded
+              </strong>{' '}
+              — tweak any zone below to remix this colorway.
             </span>
           </div>
           <div className="flex items-center gap-2">

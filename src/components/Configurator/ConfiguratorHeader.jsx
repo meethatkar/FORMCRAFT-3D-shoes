@@ -33,6 +33,58 @@ export function ConfiguratorHeader() {
           </div>
         </div>
       </div>
+
+      {/* Compact Product Introduction Strip (Gap 1 Fix) */}
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="p-3.5 rounded-2xl bg-white border border-[#E6E4DC] shadow-2xs">
+          <span className="block text-[10px] font-mono uppercase tracking-widest text-[#71717A]">
+            The Silhouette
+          </span>
+          <div className="text-sm font-bold text-[#171717] mt-0.5">
+            FORMCRAFT-01 / SPEC-X
+          </div>
+          <p className="text-xs text-[#52525B] mt-0.5">
+            Handcrafted low-top performance runner built for daily street wear.
+          </p>
+        </div>
+
+        <div className="p-3.5 rounded-2xl bg-white border border-[#E6E4DC] shadow-2xs">
+          <span className="block text-[10px] font-mono uppercase tracking-widest text-[#71717A]">
+            Why It&apos;s Different
+          </span>
+          <div className="text-sm font-bold text-[#171717] mt-0.5">
+            Made-to-Order Craft
+          </div>
+          <p className="text-xs text-[#52525B] mt-0.5">
+            Dual-density foam sole &amp; breathable 3D-knit upper with zero stock waste.
+          </p>
+        </div>
+
+        <div className="p-3.5 rounded-2xl bg-white border border-[#E6E4DC] shadow-2xs">
+          <span className="block text-[10px] font-mono uppercase tracking-widest text-[#71717A]">
+            What You Customize
+          </span>
+          <div className="text-sm font-bold text-[#171717] mt-0.5">
+            5 Independent Zones
+          </div>
+          <p className="text-xs text-[#52525B] mt-0.5">
+            Upper mesh, sole unit, laces, heel counter, and side logo stripes.
+          </p>
+        </div>
+
+        <div className="p-3.5 rounded-2xl bg-[#171717] text-white border border-[#171717] shadow-2xs">
+          <span className="block text-[10px] font-mono uppercase tracking-widest text-zinc-400">
+            All-In Price
+          </span>
+          <div className="text-sm font-bold text-white mt-0.5 flex items-baseline gap-2">
+            <span className="text-base font-extrabold text-[#FF5A1F]">$245.00</span>
+            <span className="text-[11px] font-mono text-zinc-300">Flat Rate</span>
+          </div>
+          <p className="text-xs text-zinc-300 mt-0.5">
+            Includes bespoke assembly, 5–7 day turnaround &amp; free global shipping.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

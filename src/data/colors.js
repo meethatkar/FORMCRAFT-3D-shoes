@@ -4,6 +4,7 @@ export const COLOR_REGIONS = [
     name: 'Upper Body',
     shortName: 'Upper',
     description: 'Engineered breathable mesh and supportive side overlays',
+    materialSpec: '3D-Knit Ripstop • 450 N/cm² • 98.4 CFM Breathability',
     colors: [
       { name: 'White', hex: '#FFFFFF', border: '#D4D2CA' },
       { name: 'Black', hex: '#18181B', border: '#27272A' },
@@ -18,6 +19,7 @@ export const COLOR_REGIONS = [
     name: 'Sole Unit',
     shortName: 'Sole',
     description: 'High-density sculpted foam midsole and rubber tread',
+    materialSpec: 'Dual-Density Kinetic Foam • High-Grip Vulcanized Tread',
     colors: [
       { name: 'White', hex: '#FFFFFF', border: '#D4D2CA' },
       { name: 'Black', hex: '#18181B', border: '#27272A' },
@@ -30,6 +32,7 @@ export const COLOR_REGIONS = [
     name: 'Laces & Eyelets',
     shortName: 'Laces',
     description: 'Reinforced woven micro-braid laces',
+    materialSpec: 'Waxed Micro-Braid Weave • Matte Alloy Eyelets',
     colors: [
       { name: 'White', hex: '#FFFFFF', border: '#D4D2CA' },
       { name: 'Black', hex: '#18181B', border: '#27272A' },
@@ -42,6 +45,7 @@ export const COLOR_REGIONS = [
     name: 'Heel Counter',
     shortName: 'Heel',
     description: 'Molded stabilizer cup and rear collar pull',
+    materialSpec: 'Compression-Molded TPU Cup • Padded Collar Lining',
     // In model, maps to 'patch' & 'band'
     colors: [
       { name: 'Black', hex: '#18181B', border: '#27272A' },
@@ -54,6 +58,7 @@ export const COLOR_REGIONS = [
     name: 'Side Logo & Stripes',
     shortName: 'Side Logo',
     description: 'Signature graphic side stripes and precision TPU accents',
+    materialSpec: 'Laser-Cut Matte TPU • Non-Fading Pigment',
     colors: [
       { name: 'Orange', hex: '#FF5A1F', border: '#EA580C' },
       { name: 'White', hex: '#FFFFFF', border: '#D4D2CA' },

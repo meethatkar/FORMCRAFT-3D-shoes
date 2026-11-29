@@ -35,6 +35,11 @@ export const ColorSelector = memo(function ColorSelector({
             <p className="text-xs text-[#71717A] mt-0.5">
               {currentRegion.description}
             </p>
+            {currentRegion.materialSpec && (
+              <span className="inline-block mt-1.5 px-2 py-0.5 rounded-md bg-[#FAF9F5] border border-[#E6E4DC] text-[10px] font-mono text-[#52525B]">
+                {currentRegion.materialSpec}
+              </span>
+            )}
           </div>
           <div className="flex flex-col items-end shrink-0">
             <span className="text-[10px] uppercase font-mono tracking-wider text-[#71717A]">

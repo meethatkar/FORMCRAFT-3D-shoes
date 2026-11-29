@@ -3,7 +3,7 @@ import { Shuffle, RotateCcw, Link2, Download, CheckCheck } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PresetThemes } from './PresetThemes';
 import { OrderSummaryCard } from './OrderSummaryCard';
-import { buildShareUrl } from '../../utils/shareBuild';
+import { buildShareUrl, getDesignId } from '../../utils/shareBuild';
 
 export const ConfiguratorControls = memo(function ConfiguratorControls({
   customization,
@@ -18,12 +18,13 @@ export const ConfiguratorControls = memo(function ConfiguratorControls({
 
   const handleCopyLink = useCallback(() => {
     const shareUrl = buildShareUrl(customization, activePresetId);
+    const designId = getDesignId(customization);
     navigator.clipboard?.writeText(shareUrl);
     if (typeof window !== 'undefined') {
       window.history.replaceState(null, '', shareUrl);
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+    setCopied(designId);
+    setTimeout(() => setCopied(false), 2400);
 
     // Fire festive confetti
     confetti({
@@ -68,7 +69,7 @@ export const ConfiguratorControls = memo(function ConfiguratorControls({
           {copied ? (
             <>
               <CheckCheck className="w-3.5 h-3.5 text-[#10B981]" />
-              <span className="text-[#10B981]">Link Copied!</span>
+              <span className="text-[#10B981]">Saved {copied}</span>
             </>
           ) : (
             <>
