@@ -48,9 +48,6 @@ export function FinalCTA() {
           <WebThreads />
         </div>
 
-        {/* Subtle Dark Overlay for Text Readability */}
-        <div className="absolute inset-0 bg-black/50 pointer-events-none" />
-
         {/* Decorative Radial Ambient Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF5A1F]/15 rounded-full blur-3xl pointer-events-none" />
 
