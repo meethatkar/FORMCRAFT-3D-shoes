@@ -1,7 +1,8 @@
-import React, { useRef, useEffect } from 'react';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef, useEffect } from "react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import WebThreads from "../common/WebThreads";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,25 +12,27 @@ export function FinalCTA() {
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.final-cta-content',
+        ".final-cta-content",
         { opacity: 0, scale: 0.96, y: 30 },
         {
           opacity: 1,
           scale: 1,
           y: 0,
           duration: 0.9,
-          ease: 'power3.out',
+          ease: "power3.out",
           scrollTrigger: {
-            trigger: '.final-cta-content',
-            start: 'top 80%',
-            toggleActions: 'play none none none'
-          }
-        }
+            trigger: ".final-cta-content",
+            start: "top 80%",
+            toggleActions: "play none none none",
+          },
+        },
       );
     }, sectionRef);
 
@@ -39,9 +42,17 @@ export function FinalCTA() {
   return (
     <section
       ref={sectionRef}
-      className="py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto"
+      className="py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 max-w-[1900px] mx-auto"
     >
       <div className="final-cta-content relative rounded-3xl bg-[#171717] text-white p-8 sm:p-14 lg:p-20 overflow-hidden shadow-float">
+        {/* WebThreads Background Effect */}
+        <div className="absolute inset-0 pointer-events-none">
+          <WebThreads />
+        </div>
+
+        {/* Subtle Radial Dark Overlay for Center Text Readability */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.5)_0%,transparent_70%)] pointer-events-none" />
+
         {/* Decorative Radial Ambient Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF5A1F]/15 rounded-full blur-3xl pointer-events-none" />
 
@@ -60,7 +71,8 @@ export function FinalCTA() {
 
           {/* Supporting Text */}
           <p className="mt-6 text-zinc-300 text-base sm:text-lg max-w-xl font-normal leading-relaxed">
-            Bring your imagination to life, one detail at a time. The customizer is ready for your next iconic footwear configuration.
+            Bring your imagination to life, one detail at a time. The customizer
+            is ready for your next iconic footwear configuration.
           </p>
 
           {/* CTA */}
@@ -84,4 +96,3 @@ export function FinalCTA() {
     </section>
   );
 }
-

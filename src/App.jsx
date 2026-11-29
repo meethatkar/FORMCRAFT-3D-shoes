@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { SectionSkeleton } from './components/common/SectionSkeleton';
+import TextLoop from './components/common/TextLoop';
 
 // Code-splitting & Lazy Loading for below-the-fold modules
 const Configurator = lazy(() =>
@@ -43,7 +44,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F4F0] text-[#171717] flex flex-col font-sans selection:bg-[#FF5A1F] selection:text-white">
+    <div className="min-h-screen w-full max-w-[1900px] mx-auto bg-[#F5F4F0] text-[#171717] flex flex-col font-sans selection:bg-[#FF5A1F] selection:text-white">
       {/* Critical Path: Sticky Header & Editorial Hero render immediately (0ms blocking time) */}
       <Header />
 
@@ -52,7 +53,7 @@ export default function App() {
         <Hero />
 
         {/* Section 3: Interactive 3D Configurator (Lazy Loaded) */}
-        <Suspense fallback={<SectionSkeleton height="h-[640px]" label="Initializing 3D Studio & WebGL..." />}>
+        <Suspense fallback={<SectionSkeleton height="h-[640px]" label="Opening 3D Footwear Studio..." />}>
           <Configurator />
         </Suspense>
 
@@ -60,6 +61,32 @@ export default function App() {
         <Suspense fallback={<SectionSkeleton height="h-[480px]" label="Loading Materials Spec..." />}>
           <MaterialSection />
         </Suspense>
+
+        {/* Kinetic Brand Ribbon */}
+        <div className="w-full my-6 sm:my-10">
+          <TextLoop
+            text="DESIGNED BY YOU ✦ CRAFTED TO ORDER ✦ 1 OF 1 EDITION"
+            shape="wave"
+            speed={90}
+            direction="forward"
+            curviness={36}
+            fontSize={36}
+            fontWeight={800}
+            letterSpacing={2}
+            uppercase
+            ribbon
+            ribbonColor="#FF5A1F"
+            ribbonWidth={68}
+            cross
+            crossColor="#171717"
+            crossAngle={10}
+            edgeFade={0.18}
+            cropY={90}
+            draggable
+            scrollBoost={0}
+            pauseOnHover={false}
+          />
+        </div>
 
         {/* Section 5: Explore More Designs (Lazy Loaded) */}
         <Suspense fallback={<SectionSkeleton height="h-[480px]" label="Loading Product Variations..." />}>

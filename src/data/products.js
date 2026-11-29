@@ -73,9 +73,9 @@ export const CRAFTSMANSHIP_FEATURES = [
     title: 'Premium Materials',
     subtitle: 'Tactile Precision',
     description: 'Every shoe is assembled from calibrated multi-density textiles, full-grain micro-perforated leathers, and vulcanized performance compounds engineered to outlast the pavement.',
-    highlight: 'PBR Physical Properties',
+    highlight: 'Tactile Craftsmanship',
     details: [
-      { label: 'Surface Roughness', value: '0.45 PBR Micro-Grain' },
+      { label: 'Surface Texture', value: 'Micro-Grain Leather' },
       { label: 'Tensile Strength', value: '450 N/cm² Ripstop' },
       { label: 'Breathability Index', value: '98.4 CFM Flow' }
     ],
@@ -88,9 +88,9 @@ export const CRAFTSMANSHIP_FEATURES = [
     description: 'Design without arbitrary limitations. Select independent hues for upper meshes, outsoles, lacing threads, heel counters, and brand signatures to mirror your personal design philosophy.',
     highlight: 'Instant Visual Feedback',
     details: [
-      { label: 'Color Gamut', value: 'Full sRGB & P3 Fidelity' },
+      { label: 'Color Gamut', value: 'Rich Studio Fidelity' },
       { label: 'Pigment Type', value: 'Deep-penetrating Non-fading' },
-      { label: 'Live Rendering', value: '60 FPS Direct WebGL' }
+      { label: 'Studio Preview', value: 'Real-Time 360° View' }
     ],
     image: 'https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=1000&q=80'
   },

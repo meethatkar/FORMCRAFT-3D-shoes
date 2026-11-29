@@ -7,11 +7,11 @@ export const ColorSwatches = memo(function ColorSwatches({
   onUpdateColor,
 }) {
   return (
-    <div className="mt-4 pt-3 border-t border-[#F0EFE9]">
-      <span className="block text-[11px] font-mono uppercase tracking-widest text-[#71717A] mb-3">
+    <div className="mt-3 pt-2.5 border-t border-[#F0EFE9]">
+      <span className="block text-[11px] font-mono uppercase tracking-widest text-[#71717A] mb-2">
         02 / Choose Material Color
       </span>
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2">
         {currentRegion.colors.map((color) => {
           const isSelected = currentColor.toLowerCase() === color.hex.toLowerCase();
           const isLight =
@@ -30,7 +30,7 @@ export const ColorSwatches = memo(function ColorSwatches({
               }`}
             >
               <div
-                className="relative w-8 h-8 rounded-full mb-1.5 shadow-xs transition-transform duration-200 group-hover:scale-105 flex items-center justify-center border border-black/10"
+                className="relative w-7 h-7 rounded-full mb-1 shadow-xs transition-transform duration-200 group-hover:scale-105 flex items-center justify-center border border-black/10"
                 style={{ backgroundColor: color.hex }}
               >
                 {isSelected && (
