@@ -148,7 +148,7 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
       // Top-left brand badge
       ctx.fillStyle = '#171717';
       ctx.font = '700 22px monospace';
-      ctx.fillText('FORMCRAFT-01 / SPEC-X', 56, 72);
+      ctx.fillText('KICKS-01 / SPEC-X', 56, 72);
       ctx.fillStyle = '#FF5A1F';
       ctx.font = '600 16px monospace';
       ctx.fillText('CUSTOM 3D STUDIO BUILD', 56, 100);
@@ -190,7 +190,7 @@ export const ShoeCanvas = forwardRef(function ShoeCanvas(
       });
 
       const link = document.createElement('a');
-      link.download = 'formcraft-01-spec-x.png';
+      link.download = 'kicks-01-spec-x.png';
       link.href = out.toDataURL('image/png');
       link.click();
       return true;

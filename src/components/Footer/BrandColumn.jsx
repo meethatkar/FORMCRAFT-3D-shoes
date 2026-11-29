@@ -12,12 +12,11 @@ export function BrandColumn() {
     <div className="flex flex-col justify-between">
       <div>
         <div className="flex items-center gap-2.5 mb-4">
-          <div className="w-8 h-8 rounded-xl bg-[#171717] flex items-center justify-center text-white font-black font-display text-sm">
-            F
-          </div>
-          <span className="text-xl font-extrabold tracking-tight font-display text-[#171717]">
-            FORMCRAFT <span className="text-[#FF5A1F]">3D</span>
-          </span>
+          <img
+            src="/logo.png"
+            alt="KICKS"
+            className="h-6 w-auto object-contain"
+          />
         </div>
         <p className="text-xs sm:text-sm text-[#71717A] max-w-sm leading-relaxed">
           A bespoke footwear customization house blending tactile craft, curated materials, and an interactive 3D studio built for modern sneaker culture.

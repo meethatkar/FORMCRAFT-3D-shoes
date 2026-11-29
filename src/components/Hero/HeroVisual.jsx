@@ -16,7 +16,7 @@ export const HeroVisual = memo(function HeroVisual({ visualRef }) {
         <div className="relative z-10 w-full h-full flex items-center justify-center p-2 sm:p-4">
           <img
             src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
-            alt="FORMCRAFT 3D Signature Shoe"
+            alt="KICKS Signature Shoe"
             fetchpriority="high"
             decoding="async"
             className="w-full h-auto max-h-[85%] object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-3"

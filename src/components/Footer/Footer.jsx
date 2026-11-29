@@ -26,7 +26,7 @@ export function Footer() {
         {/* Footer Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#71717A]">
           <div>
-            © {new Date().getFullYear()} FORMCRAFT 3D. All rights reserved.
+            © {new Date().getFullYear()} KICKS. All rights reserved.
           </div>
 
           <button

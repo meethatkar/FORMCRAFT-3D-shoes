@@ -32,7 +32,7 @@ export const SpecificationBar = memo(function SpecificationBar({ customization }
             {designId}
           </span>
           <span className="text-xs font-mono text-[#71717A]">
-            • FORMCRAFT-01
+            • KICKS-01
           </span>
         </div>
 

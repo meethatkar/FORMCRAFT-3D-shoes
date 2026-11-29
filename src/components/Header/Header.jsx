@@ -54,17 +54,14 @@ export function Header() {
           href="#hero"
           className="flex items-center gap-2.5 group cursor-pointer"
         >
-          <div className="w-8 h-8 rounded-xl bg-[#171717] group-hover:bg-[#FF5A1F] transition-colors duration-200 flex items-center justify-center text-white font-black font-display text-sm shadow-xs">
-            F
-          </div>
-          <div className="flex flex-col">
-            <span className="text-base sm:text-lg font-extrabold tracking-tight font-display text-[#171717]">
-              FORMCRAFT <span className="text-[#FF5A1F]">3D</span>
-            </span>
-            <span className="text-[9px] font-mono tracking-widest uppercase text-[#71717A] -mt-1 hidden sm:block">
-              Product Studio
-            </span>
-          </div>
+          <img
+            src="/logo.png"
+            alt="KICKS"
+            className="h-6 sm:h-7 w-auto object-contain"
+          />
+          <span className="text-[9px] font-mono tracking-widest uppercase text-[#71717A] hidden sm:block">
+            Footwear Studio
+          </span>
         </a>
 
         {/* Desktop Navigation Links Component */}

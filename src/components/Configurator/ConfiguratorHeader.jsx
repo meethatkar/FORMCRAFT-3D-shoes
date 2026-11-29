@@ -41,7 +41,7 @@ export function ConfiguratorHeader() {
             The Silhouette
           </span>
           <div className="text-sm font-bold text-[#171717] mt-0.5">
-            FORMCRAFT-01 / SPEC-X
+            KICKS-01 / SPEC-X
           </div>
           <p className="text-xs text-[#52525B] mt-0.5">
             Handcrafted low-top performance runner built for daily street wear.
