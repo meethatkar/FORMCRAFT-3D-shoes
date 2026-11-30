@@ -1,22 +1,21 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { PRODUCT_VARIATIONS } from '../../data/products';
 import { ProductGalleryHeader } from './ProductGalleryHeader';
 import { ProductCard } from './ProductCard';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function ProductGallery({ onSelectVariation }) {
   const sectionRef = useRef(null);
 
-  useEffect(() => {
-    if (!sectionRef.current) return;
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
       gsap.fromTo(
         '.gallery-header',
         { opacity: 0, y: 30 },
@@ -27,8 +26,8 @@ export function ProductGallery({ onSelectVariation }) {
           scrollTrigger: {
             trigger: '.gallery-header',
             start: 'top 85%',
-            toggleActions: 'play none none none'
-          }
+            toggleActions: 'play pause resume none',
+          },
         }
       );
 
@@ -45,14 +44,13 @@ export function ProductGallery({ onSelectVariation }) {
           scrollTrigger: {
             trigger: cards[0],
             start: 'top 80%',
-            toggleActions: 'play none none none'
-          }
+            toggleActions: 'play pause resume none',
+          },
         }
       );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+    },
+    { scope: sectionRef }
+  );
 
   return (
     <section

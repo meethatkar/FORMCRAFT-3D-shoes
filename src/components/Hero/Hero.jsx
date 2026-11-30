@@ -3,6 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, ContactShadows, Environment, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ShoeModel } from '../Configurator/ShoeModel';
 import { HERO_SLIDES } from '../../data/heroSlides';
 
@@ -31,27 +32,48 @@ export function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoRotating, setIsAutoRotating] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(true);
   const heroRef = useRef(null);
+  const tlRef = useRef(null);
 
   const activeSlide = HERO_SLIDES[activeIndex];
 
-  // Auto-cycle slides every 5.5s unless user interacted
+  // Pause all Hero animations & 3D rendering when outside viewport
   useEffect(() => {
-    if (isPaused) return;
+    const el = heroRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!tlRef.current) return;
+    if (isInView) tlRef.current.resume();
+    else tlRef.current.pause();
+  }, [isInView]);
+
+  // Auto-cycle slides every 5.5s unless user interacted or Hero is offscreen
+  useEffect(() => {
+    if (isPaused || !isInView) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, isInView]);
 
-  // GSAP entrance sequence
-  useEffect(() => {
-    if (!heroRef.current) return;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+  // GSAP entrance sequence using useGSAP with automatic scoping & cleanup
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
 
-    const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tlRef.current = tl;
+
       tl.fromTo(
         '.hero-headline',
         { opacity: 0, y: 35 },
@@ -75,10 +97,9 @@ export function Hero() {
           { opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out' },
           '-=0.4'
         );
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
+    },
+    { scope: heroRef }
+  );
 
   const handleSelectSlide = (idx) => {
     setActiveIndex(idx);
@@ -187,7 +208,7 @@ export function Hero() {
       >
         <Canvas
           shadows
-          frameloop={isAutoRotating ? 'always' : 'demand'}
+          frameloop={isInView && isAutoRotating ? 'always' : 'demand'}
           dpr={[1, Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 2)]}
           camera={{ position: [0, 0.22, 3.05], fov: 42 }}
           gl={{

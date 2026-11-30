@@ -1,23 +1,21 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { CRAFTSMANSHIP_FEATURES } from '../../data/products';
 import { MaterialHeader } from './MaterialHeader';
 import { MaterialCard } from './MaterialCard';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function MaterialSection() {
   const sectionRef = useRef(null);
 
-  useEffect(() => {
-    if (!sectionRef.current) return;
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      // Header entrance
       gsap.fromTo(
         '.craft-header',
         { opacity: 0, y: 30 },
@@ -28,12 +26,11 @@ export function MaterialSection() {
           scrollTrigger: {
             trigger: '.craft-header',
             start: 'top 85%',
-            toggleActions: 'play none none none'
-          }
+            toggleActions: 'play pause resume none',
+          },
         }
       );
 
-      // Feature blocks stagger
       const cards = gsap.utils.toArray('.craft-card');
       cards.forEach((card) => {
         gsap.fromTo(
@@ -47,15 +44,14 @@ export function MaterialSection() {
             scrollTrigger: {
               trigger: card,
               start: 'top 80%',
-              toggleActions: 'play none none none'
-            }
+              toggleActions: 'play pause resume none',
+            },
           }
         );
       });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+    },
+    { scope: sectionRef }
+  );
 
   return (
     <section

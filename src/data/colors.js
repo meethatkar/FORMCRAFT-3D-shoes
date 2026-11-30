@@ -70,11 +70,11 @@ export const COLOR_REGIONS = [
 ];
 
 export const INITIAL_CUSTOMIZATION = {
-  mesh: '#FFFFFF',    // Upper
-  sole: '#18181B',    // Sole
-  laces: '#FFFFFF',   // Laces
-  heel: '#FF5A1F',    // Heel (patch & band)
-  stripes: '#FF5A1F', // Side Logo
+  mesh: '#EF4444',    // Upper (Crimson Ember)
+  sole: '#F5EBE1',    // Sole
+  laces: '#EF4444',   // Laces
+  heel: '#18181B',    // Heel (patch & band)
+  stripes: '#D4A373', // Side Logo
   caps: '#18181B',    // Eyelet caps
   inner: '#18181B',   // Collar lining
 };
@@ -147,6 +147,76 @@ export const PRESET_THEMES = [
       heel: '#FF5A1F',
       stripes: '#10B981',
       caps: '#FF5A1F',
+      inner: '#18181B'
+    }
+  },
+  {
+    id: 'crimson-ember',
+    name: 'Crimson Ember',
+    tag: 'Editorial',
+    colors: {
+      mesh: '#EF4444',
+      sole: '#F5EBE1',
+      laces: '#EF4444',
+      heel: '#18181B',
+      stripes: '#D4A373',
+      caps: '#18181B',
+      inner: '#18181B'
+    }
+  },
+  {
+    id: 'cobalt-night',
+    name: 'Cobalt Night',
+    tag: 'Studio',
+    colors: {
+      mesh: '#2563EB',
+      sole: '#FFFFFF',
+      laces: '#F59E0B',
+      heel: '#0F172A',
+      stripes: '#38BDF8',
+      caps: '#F59E0B',
+      inner: '#0F172A'
+    }
+  },
+  {
+    id: 'volt-stealth',
+    name: 'Volt Stealth',
+    tag: 'Kinetic',
+    colors: {
+      mesh: '#18181B',
+      sole: '#10B981',
+      laces: '#10B981',
+      heel: '#18181B',
+      stripes: '#FFFFFF',
+      caps: '#10B981',
+      inner: '#18181B'
+    }
+  },
+  {
+    id: 'espresso-gold',
+    name: 'Espresso Gold',
+    tag: 'Luxury',
+    colors: {
+      mesh: '#F5EBE1',
+      sole: '#2B211B',
+      laces: '#D4A373',
+      heel: '#2B211B',
+      stripes: '#D4A373',
+      caps: '#D4A373',
+      inner: '#2B211B'
+    }
+  },
+  {
+    id: 'aubergine-rose',
+    name: 'Aubergine Rose',
+    tag: 'Bespoke',
+    colors: {
+      mesh: '#18181B',
+      sole: '#FFF1F2',
+      laces: '#F472B6',
+      heel: '#F472B6',
+      stripes: '#FFF1F2',
+      caps: '#F472B6',
       inner: '#18181B'
     }
   }

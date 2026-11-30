@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { NavLinks } from './NavLinks';
 import { MobileMenu } from './MobileMenu';
 
@@ -18,19 +19,20 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // GSAP entrance animation for Header
-  useEffect(() => {
-    if (!headerRef.current) return;
-    const ctx = gsap.context(() => {
+  // GSAP entrance animation for Header using useGSAP
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
       gsap.fromTo(
         headerRef.current,
         { y: -60, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.1 }
       );
-    }, headerRef);
-
-    return () => ctx.revert();
-  }, []);
+    },
+    { scope: headerRef }
+  );
 
   const navLinks = [
     { name: 'Home', href: '#hero' },
