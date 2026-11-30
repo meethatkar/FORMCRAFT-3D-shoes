@@ -1,0 +1,5 @@
+1. add light and dark theme switcher, using that new animated library.
+2. web thread in "https://reactbits.dev/backgrounds/web-threads" in section 6 "YOUR DESIGN.
+YOUR RULES."
+3. using text loop for cta text, or features text: "https://reactbits.dev/text-animations/text-loop" DONE
+4. use this to show featured products: "https://skiper-ui.com/v1/skiper49"

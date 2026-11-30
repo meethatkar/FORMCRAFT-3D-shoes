@@ -44,8 +44,8 @@ export function Header() {
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'py-3.5 bg-white/85 backdrop-blur-md border-b border-[#E6E4DC] shadow-soft'
-          : 'py-5 bg-transparent'
+          ? 'py-3.5 bg-white/90 backdrop-blur-md border-b border-[#E6E4DC] shadow-soft'
+          : 'py-4 bg-white/80 backdrop-blur-md border-b border-[#E6E4DC]/60'
       }`}
     >
       <div className="max-w-[1900px] mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between">
