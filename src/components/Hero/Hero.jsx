@@ -3,7 +3,6 @@ import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, ContactShadows, Environment, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ShoeModel } from '../Configurator/ShoeModel';
 import { HERO_SLIDES } from '../../data/heroSlides';
 
@@ -86,16 +85,6 @@ export function Hero() {
     setIsPaused(true);
   };
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-    setIsPaused(true);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    setIsPaused(true);
-  };
-
   return (
     <section
       id="hero"
@@ -129,19 +118,28 @@ export function Hero() {
           />
         </svg>
 
-        {/* Centered Giant Condensed Display Headline */}
-        <div className="relative z-10 text-center max-w-4xl mx-auto">
+        {/* Centered Giant Condensed 3-Word Interactive Headline */}
+        <div className="relative z-30 text-center max-w-4xl mx-auto">
           <h1
-            className={`hero-headline text-6xl sm:text-8xl lg:text-[7.5rem] font-black font-display uppercase tracking-tighter leading-[0.88] bg-gradient-to-b ${activeSlide.headlineGradient} bg-clip-text text-transparent transition-all duration-700`}
+            key={activeSlide.id + '-h1'}
+            className="hero-headline text-6xl sm:text-8xl lg:text-[7.5rem] font-black font-display uppercase tracking-tight leading-[0.88] transition-all duration-500 animate-in fade-in slide-in-from-bottom-3"
           >
-            FORMCRAFT
+            {activeSlide.headline.split(' ').map((word, i) => (
+              <span
+                key={i}
+                className={`inline-block mx-1.5 sm:mx-2.5 bg-gradient-to-b ${activeSlide.headlineGradient} bg-clip-text text-transparent transition-transform duration-200 hover:scale-105 cursor-default`}
+              >
+                {word}
+              </span>
+            ))}
           </h1>
 
           <p
-            className="hero-sub mt-3 sm:mt-4 text-sm sm:text-base font-medium tracking-wide transition-colors duration-700"
+            key={activeSlide.id + '-p'}
+            className="hero-sub mt-3 sm:mt-4 text-sm sm:text-base font-medium tracking-wide transition-colors duration-700 animate-in fade-in"
             style={{ color: activeSlide.subtextColor }}
           >
-            Not Just a Sneaker. Make It Yours. Design Every Detail in 3D.
+            {activeSlide.tagline}
           </p>
 
           {/* Centered Pill CTA */}
@@ -158,30 +156,6 @@ export function Hero() {
             </a>
           </div>
         </div>
-
-        {/* Left / Right Slide Arrows */}
-        <button
-          onClick={handlePrev}
-          aria-label="Previous colorway"
-          className={`hidden sm:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center border backdrop-blur-md transition cursor-pointer ${
-            activeSlide.isDark
-              ? 'bg-white/10 hover:bg-white/20 text-white border-white/20'
-              : 'bg-white/80 hover:bg-white text-[#171717] border-[#E4E2DC]'
-          }`}
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-        <button
-          onClick={handleNext}
-          aria-label="Next colorway"
-          className={`hidden sm:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center border backdrop-blur-md transition cursor-pointer ${
-            activeSlide.isDark
-              ? 'bg-white/10 hover:bg-white/20 text-white border-white/20'
-              : 'bg-white/80 hover:bg-white text-[#171717] border-[#E4E2DC]'
-          }`}
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
       </div>
 
       {/* Clean White Bottom Floor Strip */}
@@ -215,7 +189,7 @@ export function Hero() {
           shadows
           frameloop={isAutoRotating ? 'always' : 'demand'}
           dpr={[1, Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 2)]}
-          camera={{ position: [0, 0.25, 3.35], fov: 42 }}
+          camera={{ position: [0, 0.22, 3.05], fov: 42 }}
           gl={{
             antialias: true,
             alpha: true,
@@ -238,7 +212,7 @@ export function Hero() {
             <ShoeModel
               customization={activeSlide.shoeColors}
               autoRotate={isAutoRotating}
-              scale={1.05}
+              scale={1.15}
             />
             <ContactShadows
               position={[0, -0.62, 0]}
