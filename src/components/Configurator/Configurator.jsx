@@ -7,7 +7,7 @@ import { SpecificationBar } from './SpecificationBar';
 import { ColorSelector } from './ColorSelector';
 import { ConfiguratorControls } from './ConfiguratorControls';
 import { OrderModal } from './OrderModal';
-import { COLOR_REGIONS, INITIAL_CUSTOMIZATION, PRESET_THEMES } from '../../data/colors';
+import { useShoe } from '../../context/ShoeContext';
 import { parseBuildFromUrl, getDesignId } from '../../utils/shareBuild';
 import { Sliders, Sparkles, X } from 'lucide-react';
 
@@ -15,14 +15,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function Configurator() {
   const [initialParsed] = useState(() => parseBuildFromUrl());
-  const [customization, setCustomization] = useState(
-    () => initialParsed?.customization || INITIAL_CUSTOMIZATION
-  );
+  const {
+    customization,
+    activePresetId,
+    updateColor: handleUpdateColor,
+    applyPreset: handleApplyPreset,
+    resetCustomization,
+    randomizeCustomization: handleRandomize,
+  } = useShoe();
   const [activeRegionId, setActiveRegionId] = useState('mesh');
   const [autoRotate, setAutoRotate] = useState(false);
-  const [activePresetId, setActivePresetId] = useState(
-    () => initialParsed?.presetId || 'craft-orange'
-  );
+
+  // Sync shared URL build into context on mount
+  useEffect(() => {
+    if (initialParsed?.customization) {
+      handleApplyPreset({
+        id: initialParsed.presetId || 'custom',
+        colors: initialParsed.customization,
+      });
+    }
+  }, [initialParsed, handleApplyPreset]);
   const [showSharedBanner, setShowSharedBanner] = useState(
     () => Boolean(initialParsed?.isShared)
   );
@@ -224,41 +236,12 @@ export function Configurator() {
     return () => mm.revert();
   }, [isFullscreen]);
 
-  const handleUpdateColor = useCallback((regionId, hex) => {
-    setCustomization((prev) => {
-      const next = { ...prev, [regionId]: hex };
-      if (regionId === 'laces' && !prev._customCaps) {
-        next.caps = hex;
-      }
-      return next;
-    });
-    setActivePresetId('custom');
-  }, []);
-
   const handleReset = useCallback(() => {
-    setCustomization(INITIAL_CUSTOMIZATION);
-    setActivePresetId('craft-orange');
+    resetCustomization();
     if (canvasRef.current?.resetCamera) {
       canvasRef.current.resetCamera();
     }
-  }, []);
-
-  const handleRandomize = useCallback(() => {
-    const randomColors = {};
-    COLOR_REGIONS.forEach((region) => {
-      const randomIndex = Math.floor(Math.random() * region.colors.length);
-      randomColors[region.id] = region.colors[randomIndex].hex;
-    });
-    randomColors.caps = randomColors.laces;
-    randomColors.inner = randomColors.heel;
-    setCustomization(randomColors);
-    setActivePresetId('custom');
-  }, []);
-
-  const handleApplyPreset = useCallback((preset) => {
-    setCustomization(preset.colors);
-    setActivePresetId(preset.id);
-  }, []);
+  }, [resetCustomization]);
 
   const handleSelectRegion = useCallback((regionId) => {
     setActiveRegionId(regionId);

@@ -6,6 +6,21 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ShoeModel } from '../Configurator/ShoeModel';
 import { HERO_SLIDES } from '../../data/heroSlides';
+import { useShoe } from '../../context/ShoeContext';
+
+const CUSTOM_FALLBACK_SLIDE = {
+  id: 'custom',
+  name: 'Custom Edition',
+  headline: 'YOURS BY DESIGN.',
+  tagline: 'Bespoke colorway crafted in real-time 3D. One of one.',
+  bgTop: '#1C1C1E',
+  textColor: '#FFFFFF',
+  headlineGradient: 'from-white via-zinc-100 to-zinc-400',
+  subtextColor: '#D4D4D8',
+  ribbonPrimary: '#FF5A1F',
+  ribbonSecondary: '#2C2C2E',
+  isDark: true,
+};
 
 function HeroCanvasLoader() {
   return (
@@ -29,14 +44,16 @@ function HeroFrameInvalidator({ customization }) {
 }
 
 export function Hero() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const { customization, activePresetId, applyPreset } = useShoe();
   const [isAutoRotating, setIsAutoRotating] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [isInView, setIsInView] = useState(true);
   const heroRef = useRef(null);
   const tlRef = useRef(null);
 
-  const activeSlide = HERO_SLIDES[activeIndex];
+  const matchedSlideIndex = HERO_SLIDES.findIndex((s) => s.id === activePresetId);
+  const activeIndex = matchedSlideIndex >= 0 ? matchedSlideIndex : -1;
+  const activeSlide = matchedSlideIndex >= 0 ? HERO_SLIDES[matchedSlideIndex] : CUSTOM_FALLBACK_SLIDE;
 
   // Pause all Hero animations & 3D rendering when outside viewport
   useEffect(() => {
@@ -58,12 +75,13 @@ export function Hero() {
 
   // Auto-cycle slides every 5.5s unless user interacted or Hero is offscreen
   useEffect(() => {
-    if (isPaused || !isInView) return;
+    if (isPaused || !isInView || activePresetId === 'custom') return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      const nextIdx = (Math.max(activeIndex, 0) + 1) % HERO_SLIDES.length;
+      applyPreset(HERO_SLIDES[nextIdx]);
     }, 5500);
     return () => clearInterval(timer);
-  }, [isPaused, isInView]);
+  }, [isPaused, isInView, activeIndex, activePresetId, applyPreset]);
 
   // GSAP entrance sequence using useGSAP with automatic scoping & cleanup
   useGSAP(
@@ -102,7 +120,7 @@ export function Hero() {
   );
 
   const handleSelectSlide = (idx) => {
-    setActiveIndex(idx);
+    applyPreset(HERO_SLIDES[idx]);
     setIsPaused(true);
   };
 
@@ -220,7 +238,7 @@ export function Hero() {
             toneMappingExposure: 1.15,
           }}
         >
-          <HeroFrameInvalidator customization={activeSlide.shoeColors} />
+          <HeroFrameInvalidator customization={customization} />
 
           <ambientLight intensity={0.8} />
           <directionalLight position={[5, 8, 5]} intensity={1.4} castShadow />
@@ -231,8 +249,8 @@ export function Hero() {
 
           <Suspense fallback={<HeroCanvasLoader />}>
             <ShoeModel
-              customization={activeSlide.shoeColors}
-              autoRotate={isAutoRotating}
+              customization={customization}
+              autoRotate={isInView && isAutoRotating}
               scale={1.15}
             />
             <ContactShadows

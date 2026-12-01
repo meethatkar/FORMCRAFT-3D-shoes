@@ -1,4 +1,5 @@
 import React, { Suspense, lazy } from 'react';
+import { ShoeProvider } from './context/ShoeContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { SectionSkeleton } from './components/common/SectionSkeleton';
@@ -44,7 +45,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-[1900px] mx-auto bg-[#F5F4F0] text-[#171717] flex flex-col font-sans selection:bg-[#FF5A1F] selection:text-white">
+    <ShoeProvider>
+      <div className="min-h-screen w-full max-w-[1900px] mx-auto bg-[#F5F4F0] text-[#171717] flex flex-col font-sans selection:bg-[#FF5A1F] selection:text-white">
       {/* Critical Path: Sticky Header & Editorial Hero render immediately (0ms blocking time) */}
       <Header />
 
@@ -103,6 +105,7 @@ export default function App() {
       <Suspense fallback={<div className="h-24 bg-[#ECEAE4]/60" />}>
         <Footer />
       </Suspense>
-    </div>
+      </div>
+    </ShoeProvider>
   );
 }
