@@ -148,7 +148,7 @@ export function Hero() {
             {activeSlide.headline.split(' ').map((word, i) => (
               <span
                 key={i}
-                className={`inline-block mx-1.5 sm:mx-2.5 bg-gradient-to-b ${activeSlide.headlineGradient} bg-clip-text text-transparent transition-transform duration-200 hover:scale-105 cursor-default`}
+                className={`inline-block mx-1.5 sm:mx-2.5 bg-gradient-to-b ${activeSlide.headlineGradient} bg-clip-text text-transparent`}
               >
                 {word}
               </span>

@@ -4,3 +4,6 @@ YOUR RULES."
 3. using text loop for cta text, or features text: "https://reactbits.dev/text-animations/text-loop" DONE
 4. use this to show featured products: "https://skiper-ui.com/v1/skiper49"
 5. add custom-color picker for more detailed cusomization.
+6. if the shoes is changed from main customizer, then it's refelct the backgroud change of the hero-section too, use context/zustand. 
+7. alos for custom-color of shoe, try to keep plain common bgClr for all custom shoes.
+8. can we add product zoomed images on left and right section, empty space ?

@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { Check } from 'lucide-react';
+import { CustomColorPicker } from './CustomColorPicker';
 
 export const ColorSwatches = memo(function ColorSwatches({
   currentRegion,
@@ -51,6 +52,14 @@ export const ColorSwatches = memo(function ColorSwatches({
           );
         })}
       </div>
+
+      {/* Reusable Custom Color Picker for each shoe segment */}
+      <CustomColorPicker
+        regionId={currentRegion.id}
+        regionName={currentRegion.shortName}
+        currentColor={currentColor}
+        onUpdateColor={onUpdateColor}
+      />
     </div>
   );
 });
