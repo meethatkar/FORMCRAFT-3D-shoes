@@ -158,10 +158,10 @@ export function Hero() {
         </svg>
 
         {/* Centered Giant Condensed 3-Word Interactive Headline */}
-        <div className="relative z-30 text-center max-w-4xl mx-auto">
+        <div className="relative z-30 text-center max-w-6xl mx-auto">
           <h1
             key={activeSlide.id + '-h1'}
-            className="hero-headline text-6xl sm:text-8xl lg:text-[7.5rem] font-black font-display uppercase tracking-tight leading-[0.88] transition-all duration-500 animate-in fade-in slide-in-from-bottom-3"
+            className="hero-headline whitespace-nowrap text-[clamp(2rem,6vw,5.75rem)] font-black font-display uppercase tracking-tight leading-[0.9] transition-all duration-500 animate-in fade-in slide-in-from-bottom-3"
           >
             {activeSlide.headline.split(' ').map((word, i) => (
               <span
