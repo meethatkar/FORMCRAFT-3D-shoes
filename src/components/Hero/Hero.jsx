@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react';
 import { ShoeModel } from '../Configurator/ShoeModel';
 import { HERO_SLIDES } from '../../data/heroSlides';
 import { useShoe } from '../../context/ShoeContext';
+import { TextReveal } from '../common/TextReveal';
 
 const CUSTOM_FALLBACK_SLIDE = {
   id: 'custom',
@@ -159,23 +160,19 @@ export function Hero() {
 
         {/* Centered Giant Condensed 3-Word Interactive Headline */}
         <div className="relative z-30 text-center max-w-6xl mx-auto">
-          <h1
-            key={activeSlide.id + '-h1'}
-            className="hero-headline whitespace-nowrap text-[clamp(2rem,6vw,5.75rem)] font-black font-display uppercase tracking-tight leading-[0.9] transition-all duration-500 animate-in fade-in slide-in-from-bottom-3"
-          >
-            {activeSlide.headline.split(' ').map((word, i) => (
-              <span
-                key={i}
-                className={`inline-block mx-1.5 sm:mx-2.5 bg-gradient-to-b ${activeSlide.headlineGradient} bg-clip-text text-transparent`}
-              >
-                {word}
-              </span>
-            ))}
+          <h1 className="hero-headline whitespace-nowrap text-[clamp(2rem,6vw,5.75rem)] font-black font-display uppercase tracking-tight leading-[0.9]">
+            <TextReveal
+              text={activeSlide.headline}
+              mode="letter"
+              staggerEach={0.02}
+              duration={0.55}
+              from="start"
+              itemClassName={`bg-gradient-to-b ${activeSlide.headlineGradient} bg-clip-text text-transparent`}
+            />
           </h1>
 
           <p
-            key={activeSlide.id + '-p'}
-            className="hero-sub mt-3 sm:mt-4 text-sm sm:text-base font-medium tracking-wide transition-colors duration-700 animate-in fade-in"
+            className="hero-sub mt-3 sm:mt-4 text-sm sm:text-base font-medium tracking-wide transition-colors duration-700"
             style={{ color: activeSlide.subtextColor }}
           >
             {activeSlide.tagline}
