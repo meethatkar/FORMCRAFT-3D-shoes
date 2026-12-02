@@ -6,6 +6,7 @@ const ShoeContext = createContext(null);
 export function ShoeProvider({ children }) {
   const [customization, setCustomization] = useState(INITIAL_CUSTOMIZATION);
   const [activePresetId, setActivePresetId] = useState('crimson-ember');
+  const [isHeroModelLoaded, setIsHeroModelLoaded] = useState(false);
 
   const updateColor = useCallback((regionId, hex) => {
     setCustomization((prev) => {
@@ -45,6 +46,8 @@ export function ShoeProvider({ children }) {
       value={{
         customization,
         activePresetId,
+        isHeroModelLoaded,
+        setIsHeroModelLoaded,
         updateColor,
         applyPreset,
         resetCustomization,

@@ -44,8 +44,15 @@ function HeroFrameInvalidator({ customization }) {
   return null;
 }
 
+function HeroModelReady({ onReady }) {
+  useEffect(() => {
+    onReady();
+  }, [onReady]);
+  return null;
+}
+
 export function Hero() {
-  const { customization, activePresetId, applyPreset } = useShoe();
+  const { customization, activePresetId, applyPreset, setIsHeroModelLoaded } = useShoe();
   const [isAutoRotating, setIsAutoRotating] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [isInView, setIsInView] = useState(true);
@@ -245,6 +252,7 @@ export function Hero() {
           <Environment preset="city" />
 
           <Suspense fallback={<HeroCanvasLoader />}>
+            <HeroModelReady onReady={() => setIsHeroModelLoaded(true)} />
             <ShoeModel
               customization={customization}
               autoRotate={isInView && isAutoRotating}
