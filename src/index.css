@@ -75,3 +75,12 @@ h1, h2, h3, h4, .font-display {
   animation: pulse-ring 2.5s infinite ease-in-out;
 }
 
+/* Allow native vertical page scrolling over Hero 3D canvas on mobile */
+@media (max-width: 767px) {
+  .hero-3d-stage,
+  .hero-3d-stage * {
+    pointer-events: none !important;
+    touch-action: pan-y !important;
+  }
+}
+
