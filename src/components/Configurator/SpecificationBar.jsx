@@ -52,7 +52,7 @@ export const SpecificationBar = memo(function SpecificationBar({ customization }
       {/* Material & Ownership Value Strip (Gap 2 Fix) */}
       <div className="pt-2 border-t border-[#F0EFE9] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#52525B]">
         <span>290g Featherweight • 3D-Knit &amp; Full-Grain</span>
-        <span>5–7 Day Bespoke Build • 30-Day Fit Guarantee • $245.00</span>
+        <span>5–7 Day Bespoke Build • 30-Day Fit Guarantee</span>
       </div>
     </div>
   );

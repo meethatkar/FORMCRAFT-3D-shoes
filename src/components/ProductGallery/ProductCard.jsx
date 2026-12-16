@@ -15,12 +15,9 @@ export const ProductCard = memo(function ProductCard({ product, onSelectVariatio
             decoding="async"
           />
 
-          {/* Edition & Price Pill */}
+          {/* Edition Pill */}
           <div className="absolute top-4 left-4 glass-panel px-3 py-1 rounded-full text-[11px] font-mono uppercase font-bold text-[#171717]">
             {product.edition}
-          </div>
-          <div className="absolute top-4 right-4 bg-[#171717] text-white px-3 py-1 rounded-full text-xs font-mono font-bold">
-            {product.price}
           </div>
         </div>
 

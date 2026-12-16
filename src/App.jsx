@@ -31,6 +31,12 @@ const FinalCTA = lazy(() =>
   }))
 );
 
+const ContactDeveloper = lazy(() =>
+  import('./components/ContactDeveloper/ContactDeveloper').then((module) => ({
+    default: module.ContactDeveloper,
+  }))
+);
+
 const Footer = lazy(() =>
   import('./components/Footer/Footer').then((module) => ({
     default: module.Footer,
@@ -100,6 +106,11 @@ export default function App() {
         {/* Section 6: Final Closing CTA (Lazy Loaded) */}
         <Suspense fallback={<SectionSkeleton height="h-[360px]" label="Loading..." />}>
           <FinalCTA />
+        </Suspense>
+
+        {/* Contact Developer Section (Lazy Loaded) */}
+        <Suspense fallback={<SectionSkeleton height="h-[220px]" label="Loading..." />}>
+          <ContactDeveloper />
         </Suspense>
       </main>
 

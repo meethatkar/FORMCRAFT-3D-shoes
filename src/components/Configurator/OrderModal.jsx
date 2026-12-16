@@ -119,9 +119,6 @@ export function OrderModal({ isOpen, onClose, customization }) {
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#71717A]">
                     Specification • {designId}
                   </span>
-                  <span className="text-xs font-extrabold font-mono text-[#171717]">
-                    $245.00
-                  </span>
                 </div>
                 <div className="grid grid-cols-5 gap-2">
                   {specs.map((item) => (
@@ -280,7 +277,7 @@ export function OrderModal({ isOpen, onClose, customization }) {
                   type="submit"
                   className="w-full py-3.5 px-5 bg-[#FF5A1F] hover:bg-[#E04810] text-white font-bold text-sm rounded-xl transition shadow-glow flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Confirm 1-of-1 Reservation • $245.00</span>
+                  <span>Confirm 1-of-1 Reservation</span>
                 </button>
 
                 <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#71717A] font-mono">

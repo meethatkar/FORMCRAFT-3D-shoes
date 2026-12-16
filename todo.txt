@@ -1,2 +1,3 @@
 4. use this to show featured products: "https://skiper-ui.com/v1/skiper49"
-6. if the shoes is changed from main customizer, then it's refelct the backgroud change of the hero-section too, use context/zustand. 
+1. add stairs loader screen-reveal.
+2. show cool uniques laoder, insted of plain progress-bar. (can you something like walking, then fast walking, then running)

@@ -77,7 +77,7 @@ export function ConfiguratorHeader() {
             All-In Price
           </span>
           <div className="text-sm font-bold text-white mt-0.5 flex items-baseline gap-2">
-            <span className="text-base font-extrabold text-[#FF5A1F]">$245.00</span>
+            <span className="text-base font-extrabold text-[#FF5A1F]">1 of 1 Edition</span>
             <span className="text-[11px] font-mono text-zinc-300">Flat Rate</span>
           </div>
           <p className="text-xs text-zinc-300 mt-0.5">

@@ -7,10 +7,10 @@ export const OrderSummaryCard = memo(function OrderSummaryCard({ onOpenOrderModa
       <div className="flex items-center justify-between mb-2.5">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
-            Total Customized Price
+            Bespoke Configuration
           </span>
           <div className="text-xl font-extrabold font-display text-white">
-            $245.00
+            Custom Build Ready
           </div>
         </div>
         <div className="text-right">
