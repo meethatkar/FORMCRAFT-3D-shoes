@@ -235,6 +235,10 @@ export function Hero() {
           frameloop={isInView && isAutoRotating ? 'always' : 'demand'}
           dpr={[1, Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 2)]}
           camera={{ position: [0, 0.22, 3.05], fov: 42 }}
+          style={{
+            pointerEvents: isMobile ? 'none' : 'auto',
+            touchAction: isMobile ? 'pan-y' : 'none',
+          }}
           gl={{
             antialias: true,
             alpha: true,
