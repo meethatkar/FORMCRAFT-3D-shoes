@@ -8,6 +8,7 @@ import { ShoeModel } from '../Configurator/ShoeModel';
 import { HERO_SLIDES } from '../../data/heroSlides';
 import { useShoe } from '../../context/ShoeContext';
 import { TextReveal } from '../common/TextReveal';
+import { useIsMobile } from '../../utils/useIsMobile';
 
 const CUSTOM_FALLBACK_SLIDE = {
   id: 'custom',
@@ -56,6 +57,7 @@ export function Hero() {
   const [isAutoRotating, setIsAutoRotating] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [isInView, setIsInView] = useState(true);
+  const isMobile = useIsMobile();
   const heroRef = useRef(null);
   const tlRef = useRef(null);
 
