@@ -1,3 +1,4 @@
 4. use this to show featured products: "https://skiper-ui.com/v1/skiper49"
 1. add stairs loader screen-reveal.
 2. show cool uniques laoder, insted of plain progress-bar. (can you something like walking, then fast walking, then running)
+3. can add these section too: "custom_site-before-after-idea.png"

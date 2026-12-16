@@ -1,5 +1,5 @@
-import React from 'react';
-import { Sparkles } from 'lucide-react';
+import React from "react";
+import { Sparkles } from "lucide-react";
 
 export function ConfiguratorHeader() {
   return (
@@ -7,7 +7,7 @@ export function ConfiguratorHeader() {
       <div className="flex items-center gap-2 mb-3">
         <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A1F]" />
         <span className="text-xs font-mono uppercase tracking-widest text-[#71717A] font-semibold">
-          Section 03 // Interactive 3D Studio
+          Interactive 3D Studio
         </span>
       </div>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -16,7 +16,9 @@ export function ConfiguratorHeader() {
             STUDIO CUSTOMIZER
           </h2>
           <p className="text-[#71717A] text-sm sm:text-base max-w-xl mt-2">
-            Every curve, overlay, and lace is yours to direct. Rotate in 360°, inspect tactile textures, and preview your custom colorway in real time.
+            Every curve, overlay, and lace is yours to direct. Rotate in 360°,
+            inspect tactile textures, and preview your custom colorway in real
+            time.
           </p>
         </div>
 
@@ -56,7 +58,8 @@ export function ConfiguratorHeader() {
             Made-to-Order Craft
           </div>
           <p className="text-xs text-[#52525B] mt-0.5">
-            Dual-density foam sole &amp; breathable 3D-knit upper with zero stock waste.
+            Dual-density foam sole &amp; breathable 3D-knit upper with zero
+            stock waste.
           </p>
         </div>
 
@@ -77,15 +80,19 @@ export function ConfiguratorHeader() {
             All-In Price
           </span>
           <div className="text-sm font-bold text-white mt-0.5 flex items-baseline gap-2">
-            <span className="text-base font-extrabold text-[#FF5A1F]">1 of 1 Edition</span>
-            <span className="text-[11px] font-mono text-zinc-300">Flat Rate</span>
+            <span className="text-base font-extrabold text-[#FF5A1F]">
+              1 of 1 Edition
+            </span>
+            <span className="text-[11px] font-mono text-zinc-300">
+              Flat Rate
+            </span>
           </div>
           <p className="text-xs text-zinc-300 mt-0.5">
-            Includes bespoke assembly, 5–7 day turnaround &amp; free global shipping.
+            Includes bespoke assembly, 5–7 day turnaround &amp; free global
+            shipping.
           </p>
         </div>
       </div>
     </div>
   );
 }
-

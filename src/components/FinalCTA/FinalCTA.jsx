@@ -60,7 +60,7 @@ export function FinalCTA() {
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono uppercase tracking-widest text-[#FF5A1F] mb-6">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Section 06 // The Finale</span>
+            <span>The Finale</span>
           </div>
 
           {/* Headline */}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 export function MaterialHeader() {
   return (
@@ -6,7 +6,7 @@ export function MaterialHeader() {
       <div className="flex items-center gap-2 mb-3">
         <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A1F]" />
         <span className="text-xs font-mono uppercase tracking-widest text-[#71717A] font-semibold">
-          Section 04 // Material & Craftsmanship
+          Material & Craftsmanship
         </span>
       </div>
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -17,10 +17,10 @@ export function MaterialHeader() {
           </h2>
         </div>
         <p className="text-[#52525B] text-sm sm:text-base max-w-md font-normal leading-relaxed">
-          From the microscopic grain of full-grain leathers to the density of our dual-foam midsoles, tactile craft meets bespoke precision.
+          From the microscopic grain of full-grain leathers to the density of
+          our dual-foam midsoles, tactile craft meets bespoke precision.
         </p>
       </div>
     </div>
   );
 }
-

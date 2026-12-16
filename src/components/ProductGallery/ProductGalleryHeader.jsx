@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 export function ProductGalleryHeader() {
   return (
@@ -6,7 +6,7 @@ export function ProductGalleryHeader() {
       <div className="flex items-center gap-2 mb-3">
         <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A1F]" />
         <span className="text-xs font-mono uppercase tracking-widest text-[#71717A] font-semibold">
-          Section 05 // Explore More Designs
+          Explore More Designs
         </span>
       </div>
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -17,10 +17,10 @@ export function ProductGalleryHeader() {
           </h2>
         </div>
         <p className="text-[#52525B] text-sm sm:text-base max-w-md font-normal leading-relaxed">
-          Three foundational silhouettes. Infinite chromatic directions. Choose a platform to load into the real-time customizer.
+          Three foundational silhouettes. Infinite chromatic directions. Choose
+          a platform to load into the real-time customizer.
         </p>
       </div>
     </div>
   );
 }
-
