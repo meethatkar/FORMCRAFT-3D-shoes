@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
 // Configure DRACO decoder path to local public/draco folder
-useGLTF.setDecoderPath('/draco/');
+useGLTF.setDecoderPath('./draco/');
 
 export const ShoeModel = memo(function ShoeModel({
   customization,
@@ -14,7 +14,7 @@ export const ShoeModel = memo(function ShoeModel({
   scale = 1.2,
 }) {
   const groupRef = useRef();
-  const { nodes, materials } = useGLTF('/shoe.glb');
+  const { nodes, materials } = useGLTF('./shoe.glb');
   const [hoveredPart, setHoveredPart] = useState(null);
 
   // Synchronize Three.js materials with customization state directly on material references
