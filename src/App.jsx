@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { SectionSkeleton } from './components/common/SectionSkeleton';
 import { StairsLoader } from './components/common/StairsLoader';
+import { CursorTrail } from './components/common/CursorTrail';
 import TextLoop from './components/common/TextLoop';
 
 // Code-splitting & Lazy Loading for below-the-fold modules
@@ -54,6 +55,7 @@ export default function App() {
   return (
     <ShoeProvider>
       <StairsLoader />
+      <CursorTrail color="#FF5A1F" lineWidth={2.5} trailDuration={320} />
       <div className="min-h-screen w-full max-w-[1900px] mx-auto bg-[#F5F4F0] text-[#171717] flex flex-col font-sans selection:bg-[#FF5A1F] selection:text-white">
       {/* Critical Path: Sticky Header & Editorial Hero render immediately (0ms blocking time) */}
       <Header />
