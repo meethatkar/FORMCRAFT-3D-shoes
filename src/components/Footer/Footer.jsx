@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { BrandColumn } from './BrandColumn';
 import { FooterNavigation } from './FooterNavigation';
+import { ShoeScatterRow } from './ShoeScatterRow';
 
 export function Footer() {
   const scrollToTop = () => {
@@ -9,8 +10,11 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#E6E4DC] bg-[#ECEAE4]/60 pt-16 pb-12 px-4 sm:px-6 lg:px-12">
-      <div className="max-w-[1900px] mx-auto">
+    <footer className="relative overflow-hidden border-t border-[#E6E4DC] bg-[#ECEAE4]/60 pt-16 pb-12 px-4 sm:px-6 lg:px-12">
+      {/* Interactive Matter.js Sneaker Scatter Background */}
+      <ShoeScatterRow />
+
+      <div className="relative z-10 max-w-[1900px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#DFDDD6]">
           {/* Brand Info Column Component (5 cols) */}
           <div className="md:col-span-5">
@@ -37,6 +41,7 @@ export function Footer() {
             <ArrowUp className="w-3.5 h-3.5 text-[#FF5A1F] transition-transform group-hover:-translate-y-0.5" />
           </button>
         </div>
+
       </div>
     </footer>
   );
