@@ -78,8 +78,10 @@ export function CustomCursor() {
         if (isHovered) {
           dotRef.current.style.transform = 'rotate(0deg) scale(0, 0)';
         } else {
-          if (speed > 0.5) {
-            angle = Math.atan2(dy, dx) * (180 / Math.PI);
+          if (speed > 1.2) {
+            const targetAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+            const diff = (((targetAngle - angle + 180) % 360) + 360) % 360 - 180;
+            angle += diff * 0.25;
           }
 
           const stretch = Math.min(speed * 0.014, MAX_SQUISH);
@@ -127,4 +129,3 @@ export function CustomCursor() {
     </div>
   );
 }
-

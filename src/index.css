@@ -137,9 +137,9 @@ h4,
 
 .custom-cursor-dot {
   position: absolute;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
+  width: 24px;
+  height: 14px;
+  border-radius: 3px;
   background-color: #ff5a1f;
   will-change: transform;
 }

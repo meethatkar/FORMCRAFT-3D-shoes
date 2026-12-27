@@ -1,5 +1,8 @@
-import React from 'react';
+import React, { useRef, useEffect, useState } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { PhysicsScatter } from './PhysicsScatter';
+import { useIsMobile } from '../../utils/useIsMobile';
 
 function SneakerSilhouette({ upper = '#18181B', sole = '#FFFFFF', accent = '#FF5A1F' }) {
   return (
@@ -52,6 +55,75 @@ const SHOES = [
 ];
 
 export function ShoeScatterRow() {
+  const isMobileOrTablet = useIsMobile(1023);
+  const marqueeWrapperRef = useRef(null);
+  const trackRef = useRef(null);
+  const tweenRef = useRef(null);
+  const [isInView, setIsInView] = useState(false);
+
+  // Observe viewport visibility for mobile/tablet marquee
+  useEffect(() => {
+    if (!isMobileOrTablet) return;
+    const el = marqueeWrapperRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isMobileOrTablet]);
+
+  // Pause/resume GSAP marquee based on viewport visibility
+  useEffect(() => {
+    if (!tweenRef.current) return;
+    if (isInView) tweenRef.current.resume();
+    else tweenRef.current.pause();
+  }, [isInView]);
+
+  useGSAP(
+    () => {
+      if (!isMobileOrTablet || !trackRef.current) return;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      tweenRef.current = gsap.to(trackRef.current, {
+        xPercent: -50,
+        duration: 24,
+        ease: 'none',
+        repeat: -1,
+        force3D: true,
+        paused: !isInView,
+      });
+    },
+    { scope: marqueeWrapperRef, dependencies: [isMobileOrTablet] }
+  );
+
+  if (isMobileOrTablet) {
+    return (
+      <div
+        ref={marqueeWrapperRef}
+        className="absolute inset-x-0 bottom-2 z-0 overflow-hidden pointer-events-none opacity-80"
+      >
+        <div
+          ref={trackRef}
+          className="flex items-center gap-6 w-max will-change-transform"
+        >
+          {[...SHOES, ...SHOES].map((shoe, idx) => (
+            <div key={idx} className={`${shoe.className} shrink-0 select-none`}>
+              <SneakerSilhouette
+                upper={shoe.upper}
+                sole={shoe.sole}
+                accent={shoe.accent}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-80">
       <PhysicsScatter
